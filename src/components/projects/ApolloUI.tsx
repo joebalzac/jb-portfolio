@@ -194,7 +194,7 @@ function ConversationPreview({
             className="flex w-full items-end justify-end motion-safe:animate-message-enter"
             key={`user-${index}`}
           >
-            <p className="m-0 max-w-[min(520px,86%)] rounded-lg bg-product-soft px-4 py-3 text-sm leading-product tracking-product whitespace-pre-wrap text-product max-panel:max-w-9/10 max-panel:px-3 max-panel:py-2.5">
+            <p className="m-0 max-w-[min(520px,86%)] rounded-lg bg-product-soft px-4 py-3 text-sm leading-product tracking-product wrap-anywhere whitespace-pre-wrap text-product max-panel:max-w-9/10 max-panel:px-3 max-panel:py-2.5">
               {userMessageText(message)}
             </p>
           </div>

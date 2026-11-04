@@ -105,7 +105,7 @@ export function Dropdown({
         className={
           renderTrigger
             ? 'cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none'
-            : 'flex max-w-45 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 whitespace-nowrap text-app-muted transition-colors duration-150 hover:bg-app-hover hover:text-app-ink focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none'
+            : 'flex w-full max-w-45 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 whitespace-nowrap text-app-muted transition-colors duration-150 hover:bg-app-hover hover:text-app-ink focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none'
         }
       >
         {renderTrigger ? (

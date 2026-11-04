@@ -25,6 +25,8 @@ export function Composer({
   onModeChange,
   placeholder = 'Describe a task or ask a question (use @ for entities and connectors)',
   autoFocus = false,
+  error,
+  hint,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -36,6 +38,10 @@ export function Composer({
   onModeChange: (value: string) => void;
   placeholder?: string;
   autoFocus?: boolean;
+  /** Blocks sending and is announced against the field until it is resolved. */
+  error?: string;
+  /** Quiet guidance, such as a character count. */
+  hint?: string;
 }) {
   const fieldId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -44,7 +50,8 @@ export function Composer({
   const [scoped, setScoped] = useState(false);
   const [model, setModel] = useState('sol-high');
 
-  const canSend = value.trim().length > 0 && !busy;
+  const messageId = `${fieldId}-message`;
+  const canSend = value.trim().length > 0 && !busy && !error;
 
   // Auto-grow: reset to auto first so the box can shrink as well as grow.
   useEffect(() => {
@@ -73,8 +80,10 @@ export function Composer({
       /* min-height + justify-between gives the product's resting shape: the
          prompt sits at the top, the controls stay pinned to the bottom, and
          the box only grows once the text actually needs the room. */
-      className={`flex min-h-[116px] w-full flex-col justify-between gap-3 rounded-xl border bg-white px-4 pt-3.5 pb-3 transition-shadow duration-200 ${
-        busy
+      className={`relative flex min-h-[116px] w-full flex-col justify-between gap-3 rounded-xl border bg-white px-4 pt-3.5 pb-3 transition-shadow duration-200 ${
+        error
+          ? 'border-product-alert/50'
+          : busy
           ? 'border-app-line'
           : 'border-app-line focus-within:border-app-purple-5/50 focus-within:shadow-[0_0_0_3px_rgba(121,80,242,0.08)]'
       }`}
@@ -113,6 +122,8 @@ export function Composer({
         rows={1}
         value={value}
         disabled={busy}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error || hint ? messageId : undefined}
         placeholder={busy ? 'Apollo is working…' : placeholder}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
@@ -124,8 +135,20 @@ export function Composer({
             onChange('');
           }
         }}
-        className="w-full resize-none bg-transparent text-[16px] leading-[1.5] text-app-ink placeholder:text-app-faint focus:outline-none disabled:text-app-muted"
+        className="w-full resize-none bg-transparent text-[16px] leading-[1.5] text-app-ink placeholder:text-app-faint wrap-anywhere focus:outline-none disabled:text-app-muted"
       />
+
+      {error || hint ? (
+        <p
+          id={messageId}
+          role={error ? 'alert' : undefined}
+          className={`text-xs leading-relaxed ${
+            error ? 'text-product-alert' : 'text-app-muted'
+          }`}
+        >
+          {error ?? hint}
+        </p>
+      ) : null}
 
       <div className="flex w-full items-center gap-2 text-[15px] text-app-muted">
         <AttachMenu

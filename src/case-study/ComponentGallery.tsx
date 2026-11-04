@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Button, Panel, cx } from '../ds';
-import { useInView } from '../lib/useInView';
+import { useRef, useState } from 'react';
+import { Button } from '../ds';
+import { useLoop } from '../lib/useLoop';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { ApolloBlocks } from '../components/apollo/ApolloBlocks';
 import { Composer } from '../components/apollo/Composer';
@@ -15,6 +15,7 @@ import { AGENT_MODES, SCOPES } from '../components/apollo/options';
 import type { MessageBlock } from '../components/apollo/types';
 import { ToolCallStack } from '../components/craft/ToolCallStack';
 import { PhaseStepper } from './PhaseStepper';
+import { Tile } from './Tile';
 import { useDemoReset } from './presentationContext';
 
 /**
@@ -39,81 +40,6 @@ const BLOCK_SAMPLES = [
   { type: 'draft' as const, label: 'Draft' },
   { type: 'actions' as const, label: 'Actions' },
 ].map((entry) => ({ ...entry, block: firstBlockOfType(entry.type) }));
-
-function Tile({
-  label,
-  note,
-  action,
-  children,
-  span = false,
-}: {
-  label: string;
-  note: string;
-  action?: ReactNode;
-  /** Receives whether the tile is on screen, so each demo can play itself. */
-  children: ReactNode | ((inView: boolean) => ReactNode);
-  span?: boolean;
-}) {
-  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.15 });
-  /* The entrance latches: a tile that faded back out on the way past would
-     read as a glitch. `inView` stays live so the demos inside can pause. */
-  const [revealed, setRevealed] = useState(false);
-  useEffect(() => {
-    if (inView) setRevealed(true);
-  }, [inView]);
-
-  return (
-    <div
-      ref={ref}
-      className={cx(
-        'transition-[opacity,transform] duration-700 ease-product motion-reduce:transition-none',
-        revealed ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
-        span && 'lg:col-span-2',
-      )}
-    >
-      <Panel class="h-full">
-        <Panel.Header title={label} note={note} action={action} />
-        <Panel.Body>
-          {typeof children === 'function' ? children(inView) : children}
-        </Panel.Body>
-      </Panel>
-    </div>
-  );
-}
-
-/**
- * Chained-timeout driver shared by the self-playing tiles.
- *
- * Each demo describes its sequence with awaited waits; the hook runs it only
- * while the tile is visible and motion is allowed, and tears the whole chain
- * down on exit so scrolling away never leaves a half-finished frame.
- */
-function useLoop(
-  run: (wait: (ms: number) => Promise<void>) => Promise<void>,
-  active: boolean,
-) {
-  const latest = useRef(run);
-  latest.current = run;
-
-  useEffect(() => {
-    if (!active) return;
-    let cancelled = false;
-    const timers: number[] = [];
-    const wait = (ms: number) =>
-      new Promise<void>((resolve) => {
-        timers.push(window.setTimeout(resolve, ms));
-      });
-
-    void (async () => {
-      while (!cancelled) await latest.current(wait);
-    })();
-
-    return () => {
-      cancelled = true;
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [active]);
-}
 
 /** Flattens any block to the plain text the clipboard should receive. */
 function blockText(block: MessageBlock) {

@@ -508,7 +508,7 @@ export function ApolloApp() {
                           key={`u-${index}`}
                           className="flex w-full justify-end motion-safe:animate-message-enter"
                         >
-                          <p className="m-0 max-w-[min(620px,88%)] rounded-xl bg-app-selected px-4 py-3 text-[15px] leading-[1.5] whitespace-pre-wrap text-app-ink">
+                          <p className="m-0 max-w-[min(620px,88%)] rounded-xl bg-app-selected px-4 py-3 text-[15px] leading-[1.5] wrap-anywhere whitespace-pre-wrap text-app-ink">
                             {userMessageText(message)}
                           </p>
                         </div>

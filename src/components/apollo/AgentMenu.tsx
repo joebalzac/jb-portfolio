@@ -43,7 +43,7 @@ export function AgentMenu({
   };
 
   return (
-    <div className="relative" ref={rootRef} onKeyDown={onMenuKeyDown}>
+    <div className="relative min-w-0 max-panel:static" ref={rootRef} onKeyDown={onMenuKeyDown}>
       <button
         ref={triggerRef}
         type="button"
@@ -54,7 +54,7 @@ export function AgentMenu({
           setView('root');
           setOpen((current) => !current);
         }}
-        className="flex max-w-45 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 whitespace-nowrap text-app-ink transition-colors duration-150 hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
+        className="flex w-full max-w-45 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 whitespace-nowrap text-app-ink transition-colors duration-150 hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
       >
         <span className="truncate">{modeLabel}</span>
         <AppIcon
@@ -69,7 +69,7 @@ export function AgentMenu({
         <div
           role="menu"
           aria-label="Agent settings"
-          className="absolute bottom-full right-0 z-30 mb-2.5 w-[380px] rounded-2xl bg-white p-2 shadow-[0_12px_40px_rgba(17,24,39,0.16)] ring-1 ring-black/[0.04] motion-safe:animate-menu-in"
+          className="absolute bottom-full right-0 z-30 mb-2.5 w-[380px] rounded-2xl max-panel:left-0 max-panel:w-auto bg-white p-2 shadow-[0_12px_40px_rgba(17,24,39,0.16)] ring-1 ring-black/[0.04] motion-safe:animate-menu-in"
         >
           {view === 'root' ? (
             <>
