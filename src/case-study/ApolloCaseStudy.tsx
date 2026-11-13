@@ -13,6 +13,7 @@ import {
   Introduction,
   ProductExperience,
   Production,
+  Sharing,
 } from './sections';
 
 /** Case-study header: route back to the portfolio, enter presentation mode. */
@@ -81,6 +82,7 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
         <ProductExperience />
         <InteractionDesign />
         <Production />
+        <Sharing />
         <Engineering />
       </main>
 

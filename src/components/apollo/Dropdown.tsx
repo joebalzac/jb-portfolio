@@ -134,7 +134,7 @@ export function Dropdown({
           id={id}
           role="listbox"
           aria-label={label}
-          className={`absolute bottom-full z-30 mb-2 max-h-56 w-max min-w-45 overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_12px_40px_rgba(17,24,39,0.16)] ring-1 ring-black/[0.04] motion-safe:animate-menu-in ${
+          className={`absolute bottom-full z-30 mb-2 max-h-56 w-max min-w-45 overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_12px_40px_rgba(17,24,39,0.16)] ring-1 ring-black/4 motion-safe:animate-menu-in ${
             align === 'end' ? 'right-0' : 'left-0'
           }`}
           onKeyDown={(event) => {

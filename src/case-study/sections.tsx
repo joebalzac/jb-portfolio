@@ -7,6 +7,7 @@ import {
   collaboration,
   contributions,
   happyPathLedger,
+  stateHomes,
 } from '../data/apollo';
 import { ComponentGallery } from './ComponentGallery';
 import { useDemoReset } from './presentationContext';
@@ -14,6 +15,7 @@ import { Button, ButtonLink, Chip, Text, text } from '../ds';
 import { CodeExcerpt } from '../ds/CodeExcerpt';
 import { CaseSection, Eyebrow, Reveal, SHELL } from './primitives';
 import { ProductionGallery } from './production/ProductionGallery';
+import { SharingGallery } from './sharing/SharingGallery';
 
 /* ------------------------------------------------------------------ hero */
 
@@ -267,11 +269,96 @@ export function Production() {
   );
 }
 
-/* --------------------------------------------- 05 engineering & architecture */
+/* ---------------------------------------------------------- 05 sharing data */
+
+const SHARING_USAGE = `// Across the app: subscribe to one slice, re-render only when it changes
+const unread = useStore(appStore, (state) => state.unread);
+
+// From the server: the same key anywhere is the same cache entry and request
+const { data, fetching } = useQuery(client, 'tours/today', getTours, {
+  staleTime: 30_000,
+});
+
+// Write: visible everywhere now, confirmed or removed when the server answers
+await mutate(client, {
+  key: 'tours/today',
+  label: 'PATCH /tours/14',
+  apply: (tours) => tours.map((t) => (t.id === 14 ? { ...t, shown: true } : t)),
+  request: () => api.markShown(14),
+});`;
+
+export function Sharing() {
+  return (
+    <CaseSection id="sharing" number="05" title="Sharing data">
+      <Reveal>
+        <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
+          Every piece of state has one owner. Everything else reads it.
+        </h3>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          State is shared three ways here: inside a component, across the app,
+          and from the server. Most of the work is choosing the narrowest of
+          those that works. The rest is making the wider ones cheap to read
+          from, so adding a tenth reader costs the same as adding the first.
+        </p>
+      </Reveal>
+
+      <Reveal delay={40} className="mt-12">
+        <dl className="border-t border-line">
+          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,3fr)] gap-6 border-b border-line py-3 sm:grid">
+            <dt className={text({ variant: 'eyebrow' })}>state</dt>
+            <dd className={text({ variant: 'eyebrow' })}>lives in</dd>
+            <dd className={text({ variant: 'eyebrow' })}>because</dd>
+          </div>
+          {stateHomes.map((row) => (
+            <div
+              key={row.state}
+              className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,3fr)] sm:gap-6"
+            >
+              <dt className="text-sm text-ink">{row.state}</dt>
+              <dd className="font-mono text-xs leading-relaxed text-accent sm:text-sm">
+                {row.home.toLowerCase()}
+              </dd>
+              <dd className="text-sm leading-relaxed text-muted">{row.why}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+
+      <Reveal delay={60} className="mt-12">
+        <SharingGallery />
+      </Reveal>
+
+      <Reveal className="mt-14">
+        <div className="grid gap-x-10 gap-y-6 border-t border-line pt-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div>
+            <h4 className="text-base font-medium tracking-tight text-ink sm:text-lg">
+              What a new feature costs
+            </h4>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              A component that needs shared data asks for it by name. No
+              provider to thread through, no props passed through layers that
+              don’t use them, and no second fetch for data already on screen.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              The store and cache behind these demos are about 250 lines in{' '}
+              <code className="font-mono text-xs text-ink">src/case-study/sharing/</code>,
+              small enough to read. A production app would usually use a
+              library such as TanStack Query for the server layer. The model
+              is the same.
+            </p>
+          </div>
+          <CodeExcerpt file="any component" note="usage" source={SHARING_USAGE} />
+        </div>
+      </Reveal>
+    </CaseSection>
+  );
+}
+
+/* --------------------------------------------- 06 engineering & architecture */
 
 export function Engineering() {
   return (
-    <CaseSection id="engineering" number="05" title="Engineering & architecture">
+    <CaseSection id="engineering" number="06" title="Engineering & architecture">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
           Three structural decisions.

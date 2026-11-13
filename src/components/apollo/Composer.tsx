@@ -80,7 +80,7 @@ export function Composer({
       /* min-height + justify-between gives the product's resting shape: the
          prompt sits at the top, the controls stay pinned to the bottom, and
          the box only grows once the text actually needs the room. */
-      className={`relative flex min-h-[116px] w-full flex-col justify-between gap-3 rounded-xl border bg-white px-4 pt-3.5 pb-3 transition-shadow duration-200 ${
+      className={`relative flex min-h-29 w-full flex-col justify-between gap-3 rounded-xl border bg-white px-4 pt-3.5 pb-3 transition-shadow duration-200 ${
         error
           ? 'border-product-alert/50'
           : busy
@@ -135,7 +135,7 @@ export function Composer({
             onChange('');
           }
         }}
-        className="w-full resize-none bg-transparent text-[16px] leading-[1.5] text-app-ink placeholder:text-app-faint wrap-anywhere focus:outline-none disabled:text-app-muted"
+        className="w-full resize-none bg-transparent text-[16px] leading-normal text-app-ink placeholder:text-app-faint wrap-anywhere focus:outline-none disabled:text-app-muted"
       />
 
       {error || hint ? (
@@ -173,7 +173,7 @@ export function Composer({
           <span
             className={listening ? 'motion-safe:animate-working-pulse' : undefined}
           >
-            <AppIcon name="mic" className="size-[18px]" />
+            <AppIcon name="mic" className="size-4.5" />
           </span>
         </button>
 
@@ -214,7 +214,7 @@ export function Composer({
               : 'cursor-default text-app-faint opacity-60'
           }`}
         >
-          <AppIcon name="arrow-return" className="size-[18px]" />
+          <AppIcon name="arrow-return" className="size-4.5" />
         </button>
       </div>
 

@@ -26,10 +26,10 @@ export function SuggestionCard({
         type="button"
         onClick={onClick}
         title={`${title} — ${description}`}
-        className="group flex w-full min-w-0 cursor-pointer items-center gap-3.5 rounded-xl border border-app-line bg-white px-4 py-3.5 text-left text-app-ink transition-[border-color,box-shadow,background-color,transform] duration-[128ms] hover:-translate-y-px hover:border-app-purple-5/40 hover:shadow-[0_4px_16px_rgba(17,24,39,0.06)] focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 @min-[480px]:min-h-[126px] @min-[480px]:items-start @min-[480px]:py-[18px]"
+        className="group flex w-full min-w-0 cursor-pointer items-center gap-3.5 rounded-xl border border-app-line bg-white px-4 py-3.5 text-left text-app-ink transition-[border-color,box-shadow,background-color,transform] duration-128 hover:-translate-y-px hover:border-app-purple-5/40 hover:shadow-[0_4px_16px_rgba(17,24,39,0.06)] focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 @min-[480px]:min-h-31.5 @min-[480px]:items-start @min-[480px]:py-4.5"
       >
-        <span className="flex size-[38px] shrink-0 items-center justify-center self-start rounded-[10px] bg-app-purple-0 text-app-purple-5">
-          <StarsIcon className="size-[18px]" />
+        <span className="flex size-9.5 shrink-0 items-center justify-center self-start rounded-product bg-app-purple-0 text-app-purple-5">
+          <StarsIcon className="size-4.5" />
         </span>
 
         <span className="min-w-0 flex-1">
@@ -43,7 +43,7 @@ export function SuggestionCard({
 
         <AppIcon
           name="chevron-right"
-          className="size-4 self-center text-app-faint transition-transform duration-[128ms] group-hover:translate-x-0.5 motion-reduce:transition-none"
+          className="size-4 self-center text-app-faint transition-transform duration-128 group-hover:translate-x-0.5 motion-reduce:transition-none"
         />
       </button>
     </div>
