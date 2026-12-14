@@ -1,3 +1,4 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon).*)", "destination": "/index.html" }]
+  "redirects": [{ "source": "/prism", "destination": "/prism/", "permanent": true }],
+  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon|prism/).*)", "destination": "/index.html" }]
 }

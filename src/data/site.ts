@@ -69,6 +69,7 @@ export const work: WorkItem[] = [
       'a generative ui kit — json in, on-brand components out, themed from one color over a live shader.',
     brandTone: 'dark',
     cover: '/img/prism/cover.jpg',
+    url: '/prism/',
     plainMedia: true,
     whatIDid: [
       'built a component registry that renders streamed json, validating every node and falling back safely on anything unknown.',
