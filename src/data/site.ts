@@ -64,6 +64,46 @@ export const work: WorkItem[] = [
     images: [],
   },
   {
+    name: 'Prism',
+    description:
+      'a generative ui kit — json in, on-brand components out, themed from one color over a live shader.',
+    brandTone: 'dark',
+    cover: '/img/prism/cover.jpg',
+    plainMedia: true,
+    whatIDid: [
+      'built a component registry that renders streamed json, validating every node and falling back safely on anything unknown.',
+      'wrote an oklch theme engine that turns one brand color into a full theme, nudging lightness until every pairing passes contrast.',
+      'wrote a glsl topographic field that reads app state, pointer, and brand color as uniforms, never as re-renders.',
+      'kept it fast and kind: lazy-loaded three.js, capped pixel ratio, paused offscreen, and a still frame for reduced motion.',
+    ],
+    images: [
+      {
+        src: '/img/prism/overview.jpg',
+        caption: 'prism',
+        description:
+          'a question becomes a plan — stats, a chart, and a payoff timeline assembled from streamed json, each node checked against its schema.',
+      },
+      {
+        src: '/img/prism/interest-coral.png',
+        caption: 'one color in',
+        description:
+          'switch the brand color and the components, charts, and shader all follow.',
+      },
+      {
+        src: '/img/prism/tokens-navy.png',
+        caption: 'contrast, enforced',
+        description:
+          'a dark navy brand gets lightened in oklch until text and ui pass wcag, and the theme says so.',
+      },
+      {
+        src: '/img/prism/json.png',
+        caption: 'the contract',
+        description:
+          'the same answer as raw json — the model picks the components, the design system decides how they look.',
+      },
+    ],
+  },
+  {
     name: 'Prototype Playground',
     description:
       'a design system for prototyping fast — guardrails that keep every build on brand and on system.',
