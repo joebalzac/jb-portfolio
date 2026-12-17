@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/prism", "destination": "/prism/", "permanent": true }],
-  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon|prism/).*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/prism", "destination": "https://prism-three-mauve.vercel.app/", "permanent": false },
+    { "source": "/prism/:path*", "destination": "https://prism-three-mauve.vercel.app/", "permanent": false }
+  ],
+  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon).*)", "destination": "/index.html" }]
 }
