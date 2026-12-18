@@ -23,10 +23,10 @@ const ISLANDS: readonly {
   field: Field;
   format: (state: AppState) => string;
 }[] = [
-  { id: 'sidebar', label: 'Sidebar badge', field: 'unread', format: (s) => `${s.unread} unread` },
+  { id: 'sidebar', label: 'Sidebar', field: 'unread', format: (s) => `${s.unread} unread` },
   { id: 'header', label: 'Header', field: 'scope', format: (s) => s.scope },
-  { id: 'thread', label: 'Thread title', field: 'scope', format: (s) => `Chat · ${s.scope}` },
-  { id: 'composer', label: 'Composer', field: 'mode', format: (s) => s.mode },
+  { id: 'thread', label: 'Chat title', field: 'scope', format: (s) => `Chat · ${s.scope}` },
+  { id: 'composer', label: 'Message box', field: 'mode', format: (s) => s.mode },
 ];
 
 type Island = (typeof ISLANDS)[number];
@@ -53,7 +53,7 @@ function Card({
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-mono text-xs text-muted">{island.label}</span>
         <span className="flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
-          renders
+          updates
           <span
             ref={counter}
             className="inline-block min-w-5 rounded-control px-1 text-center text-ink tabular-nums"
@@ -61,7 +61,6 @@ function Card({
         </span>
       </div>
       <span className="truncate text-sm tracking-product text-product">{value}</span>
-      <span className="font-mono text-xs text-faint">reads {island.field}</span>
     </div>
   );
 }
@@ -113,12 +112,17 @@ const StoreIsland = memo(function StoreIsland({
 function Summary({ log }: { log: Store<RenderLog> }) {
   const { action, rendered } = useStore(log, (state) => state);
   return (
-    <p role="status" className="m-0 min-h-10 text-xs leading-relaxed text-muted">
-      <span className="text-ink">{action}</span> re-rendered{' '}
-      <span className="font-mono text-ink tabular-nums">
-        {rendered.length} of {ISLANDS.length}
-      </span>
-      {rendered.length > 0 ? `: ${rendered.join(', ')}.` : '. Nothing that reads it changed.'}
+    <p role="status" className="m-0 min-h-10 text-sm leading-relaxed text-muted">
+      {action ? (
+        <>
+          <span className="text-ink">
+            {rendered.length} of {ISLANDS.length} parts updated
+          </span>
+          : {rendered.join(', ')}.
+        </>
+      ) : (
+        'Press a button to see what updates.'
+      )}
     </p>
   );
 }
@@ -133,7 +137,7 @@ export function AppTile() {
   const [store] = useState(() =>
     createStore<AppState>({ scope: SCOPES[0].label, mode: AGENT_MODES[0].label, unread: 3 }),
   );
-  const [log] = useState(() => createStore<RenderLog>({ action: 'First render', rendered: [] }));
+  const [log] = useState(() => createStore<RenderLog>({ action: '', rendered: [] }));
 
   const act = (action: string, update: (state: AppState) => Partial<AppState>) => {
     log.set({ action, rendered: [] });
@@ -155,16 +159,16 @@ export function AppTile() {
   return (
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Readout>delivered by</Readout>
+        <Readout>when something changes, update</Readout>
         <Segmented
-          label="How the state reaches components"
+          label="What updates when something changes"
           options={[
-            { value: 'context', label: 'One context' },
-            { value: 'store', label: 'Store + selectors' },
+            { value: 'context', label: 'everything' },
+            { value: 'store', label: 'only what’s needed' },
           ]}
           value={via}
           onChange={(next) => {
-            log.set({ action: 'Switching', rendered: [] });
+            log.set({ action: '', rendered: [] });
             setVia(next);
           }}
         />
@@ -180,17 +184,14 @@ export function AppTile() {
       </div>
 
       <div role="group" aria-label="Change app state" className="flex flex-wrap gap-1.5">
-        <Button size="sm" onClick={() => act('Changing scope', (s) => ({ scope: cycle(SCOPES, s.scope) }))}>
-          change scope
+        <Button size="sm" onClick={() => act('Change property', (s) => ({ scope: cycle(SCOPES, s.scope) }))}>
+          change property
         </Button>
-        <Button size="sm" onClick={() => act('A new message', (s) => ({ unread: s.unread + 1 }))}>
+        <Button size="sm" onClick={() => act('New message', (s) => ({ unread: s.unread + 1 }))}>
           new message
         </Button>
-        <Button size="sm" onClick={() => act('Changing mode', (s) => ({ mode: cycle(AGENT_MODES, s.mode) }))}>
+        <Button size="sm" onClick={() => act('Change mode', (s) => ({ mode: cycle(AGENT_MODES, s.mode) }))}>
           change mode
-        </Button>
-        <Button size="sm" onClick={() => act('Setting the same scope again', (s) => ({ scope: s.scope }))}>
-          no-op update
         </Button>
       </div>
 

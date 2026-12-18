@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
-import { mutate, QueryClient, useQuery, type QueryEvent } from './query';
+import { mutate, QueryClient, useQuery } from './query';
 import { createTourServer, type Tour } from './server';
 
 const KEY = 'tours/today';
@@ -28,9 +28,11 @@ function Refreshing({ on }: { on: boolean }) {
 function TourList({
   shared,
   takeFailure,
+  onStatus,
 }: {
   shared: Shared;
   takeFailure: () => boolean;
+  onStatus: (status: Status) => void;
 }) {
   const { data, fetching } = useTours(shared);
   const [saving, setSaving] = useState<number[]>([]);
@@ -40,6 +42,7 @@ function TourList({
     const fail = takeFailure();
     setFailed(null);
     setSaving((ids) => [...ids, tour.id]);
+    onStatus({ text: `${tour.name} is marked done in all three places. Saving…` });
     try {
       await mutate<Tour[]>(shared.client, {
         key: KEY,
@@ -48,7 +51,9 @@ function TourList({
           tours.map((item) => (item.id === tour.id ? { ...item, shown: true } : item)),
         request: () => shared.server.markShown(tour.id, fail),
       });
+      onStatus({ text: `Saved. ${tour.name} is done everywhere.` });
     } catch {
+      onStatus({ text: 'The save failed, so all three places changed back.', alert: true });
       setFailed(tour.id);
     } finally {
       setSaving((ids) => ids.filter((id) => id !== tour.id));
@@ -81,17 +86,17 @@ function TourList({
                   <span className="block truncate text-sm text-product">{tour.name}</span>
                   {failed === tour.id ? (
                     <span role="alert" className="block text-xs text-product-alert">
-                      Couldn’t save. Nothing changed.
+                      Didn’t save. Try again.
                     </span>
                   ) : null}
                 </span>
                 {tour.shown ? (
                   <span className={cx('shrink-0 font-mono text-xs', isSaving ? 'text-muted' : 'text-product-label')}>
-                    {isSaving ? 'saving…' : 'shown ✓'}
+                    {isSaving ? 'saving…' : 'done ✓'}
                   </span>
                 ) : (
                   <Button size="sm" onClick={() => void markShown(tour)}>
-                    {failed === tour.id ? 'try again' : 'mark shown'}
+                    {failed === tour.id ? 'try again' : 'mark done'}
                   </Button>
                 )}
               </li>
@@ -128,7 +133,7 @@ function SummaryCard({ shared, title }: { shared: Shared; title: string }) {
         <span className="h-5 w-3/4 rounded-sm bg-product-soft motion-safe:animate-working-pulse" />
       ) : (
         <span className="text-sm tracking-product text-product">
-          {open === 0 ? 'Every tour is marked.' : `${open} of ${data.length} tours still need marking.`}
+          {open === 0 ? 'Every tour is done.' : `${open} of ${data.length} tours still to do.`}
         </span>
       )}
       <span className="font-mono text-xs text-faint">
@@ -144,7 +149,7 @@ function NavBadge({ shared }: { shared: Shared }) {
 
   return (
     <div className="flex items-center justify-between gap-2 rounded-field border border-app-line bg-product-bg px-3 py-2.5">
-      <span className="font-mono text-xs text-muted">Nav item</span>
+      <span className="font-mono text-xs text-muted">Menu</span>
       <span className="flex items-center gap-2 text-sm text-product">
         Tours
         <span className="grid min-w-6 place-items-center rounded-control bg-product px-1.5 font-mono text-xs text-product-bg tabular-nums">
@@ -155,21 +160,16 @@ function NavBadge({ shared }: { shared: Shared }) {
   );
 }
 
-type LogLine = QueryEvent & { id: number };
+type Status = { text: string; alert?: boolean };
 
 export function ServerTile() {
-  const [log, setLog] = useState<LogLine[]>([]);
-  const lineId = useRef(0);
+  const [status, setStatus] = useState<Status>({
+    text: 'Mark a tour as done and watch all three places.',
+  });
   const [shared] = useState<Shared>(() => ({
-    client: new QueryClient((event) => {
-      lineId.current += 1;
-      const line = { ...event, id: lineId.current };
-      /* Oldest first, so the log reads in the order things happened. */
-      setLog((lines) => [...lines, line].slice(-7));
-    }),
+    client: new QueryClient(),
     server: createTourServer(),
   }));
-  const [extraView, setExtraView] = useState(false);
   const [failNext, setFailNext] = useState(false);
   const failNextRef = useRef(false);
 
@@ -183,11 +183,10 @@ export function ServerTile() {
   return (
     <div className="flex flex-col gap-3">
       <div className="grid gap-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <TourList shared={shared} takeFailure={takeFailure} />
+        <TourList shared={shared} takeFailure={takeFailure} onStatus={setStatus} />
         <div className="flex min-w-0 flex-col gap-3">
-          <SummaryCard shared={shared} title="Dashboard card" />
+          <SummaryCard shared={shared} title="Dashboard" />
           <NavBadge shared={shared} />
-          {extraView ? <SummaryCard shared={shared} title="Mounted later" /> : null}
         </div>
       </div>
 
@@ -201,43 +200,36 @@ export function ServerTile() {
             setFailNext(!failNext);
           }}
         >
-          fail next save
-        </Button>
-        <Button size="sm" aria-pressed={extraView} onClick={() => setExtraView((value) => !value)}>
-          {extraView ? 'remove the late view' : 'mount another view'}
+          make the next save fail
         </Button>
         <Button
           size="sm"
           onClick={() => {
             const name = shared.server.changeElsewhere();
-            shared.client.emit(
-              KEY,
-              name
-                ? `someone else marked ${name} shown · this copy is now out of date`
-                : 'nothing left to change on the server',
+            if (!name) {
+              setStatus({ text: 'Every tour is already done.' });
+              return;
+            }
+            void shared.client.invalidate(KEY).then(() =>
+              setStatus({
+                text: `A teammate finished ${name}’s tour. All three places caught up.`,
+              }),
             );
           }}
         >
-          change it on the server
-        </Button>
-        <Button size="sm" onClick={() => void shared.client.invalidate(KEY)}>
-          refetch
+          teammate finishes a tour
         </Button>
       </div>
 
-      <ol className="m-0 flex min-h-36 list-none flex-col gap-0.5 border-t border-line p-0 pt-2.5">
-        {log.map((line) => (
-          <li
-            key={line.id}
-            className={cx(
-              'font-mono text-xs leading-relaxed wrap-anywhere motion-safe:animate-chip-in',
-              line.tone === 'alert' ? 'text-product-alert' : line.tone === 'ok' ? 'text-ink' : 'text-muted',
-            )}
-          >
-            {line.message}
-          </li>
-        ))}
-      </ol>
+      <p
+        role="status"
+        className={cx(
+          'm-0 min-h-10 text-sm leading-relaxed',
+          status.alert ? 'text-product-alert' : 'text-muted',
+        )}
+      >
+        {status.text}
+      </p>
     </div>
   );
 }

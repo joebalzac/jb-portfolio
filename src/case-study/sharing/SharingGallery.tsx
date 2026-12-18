@@ -10,25 +10,25 @@ export function SharingGallery() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Tile
-        label="Inside a component"
-        note="Events in, state out. One reducer owns every transition, and anything that can be computed is computed during render, never stored."
-        footer="useReducer · typed events · derived values. The real Composer works the same way: attachments and dictation stay inside it, and only the draft, scope and mode its parent reads are lifted."
+        label="In one spot"
+        note="Only the message box needs this information, so it stays in the message box. Type, attach a file or send."
+        footer="Built with useReducer"
       >
         <LocalTile key={resetToken} />
       </Tile>
 
       <Tile
         label="Across the app"
-        note="Four parts of the interface read one store. Switch how it reaches them, then change something and watch which ones re-render."
-        footer="useSyncExternalStore · selectors compared with Object.is. Context still suits values that rarely change, like the signed-in user or the theme."
+        note="Four parts of the screen share the same information. Change something and see which parts update."
+        footer="Built with a small shared store"
       >
         <AppTile key={resetToken} />
       </Tile>
 
       <Tile
-        label="From the server"
-        note="Three views, one cache entry, one request. A save shows everywhere at once and rolls back everywhere if the server says no."
-        footer="Request dedupe · stale-while-revalidate · optimistic writes kept as layers over server data, so a failure drops only its own layer and two saves in flight can't overwrite each other."
+        label="Saved for everyone"
+        note="Mark a tour as done. All three places update right away, and if the save fails, they all change back."
+        footer="Built with a small custom cache, similar to TanStack Query"
         span
       >
         <ServerTile key={resetToken} />

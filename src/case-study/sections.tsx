@@ -5,7 +5,6 @@ import { caseMeta } from '../data/assistant';
 import { ComponentGallery } from './ComponentGallery';
 import { useDemoReset } from './presentationContext';
 import { Button, ButtonLink, Chip, Text, text } from '../ds';
-import { CodeExcerpt } from '../ds/CodeExcerpt';
 import { CaseSection, Eyebrow, Reveal, SHELL } from './primitives';
 import { ProductionGallery } from './production/ProductionGallery';
 import { SharingGallery } from './sharing/SharingGallery';
@@ -187,62 +186,22 @@ export function Production() {
 
 /* ---------------------------------------------------------- 04 sharing data */
 
-const SHARING_USAGE = `// Across the app: subscribe to one slice, re-render only when it changes
-const unread = useStore(appStore, (state) => state.unread);
-
-// From the server: the same key anywhere is the same cache entry and request
-const { data, fetching } = useQuery(client, 'tours/today', getTours, {
-  staleTime: 30_000,
-});
-
-// Write: visible everywhere now, confirmed or removed when the server answers
-await mutate(client, {
-  key: 'tours/today',
-  label: 'PATCH /tours/14',
-  apply: (tours) => tours.map((t) => (t.id === 14 ? { ...t, shown: true } : t)),
-  request: () => api.markShown(14),
-});`;
-
 export function Sharing() {
   return (
     <CaseSection id="sharing" number="04" title="Sharing data">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          Every piece of state has one owner. Everything else reads it.
+          Change it once. It updates everywhere.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          State is shared three ways here: inside a component, across the app,
-          and from the server. Most of the work is choosing the narrowest of
-          those that works. The rest is making the wider ones cheap to read
-          from, so adding a tenth reader costs the same as adding the first.
+          The same information often shows up in several places at once, like a
+          tour count in the menu and on the dashboard. These three demos show
+          how I keep every copy in sync.
         </p>
       </Reveal>
 
       <Reveal delay={60} className="mt-12">
         <SharingGallery />
-      </Reveal>
-
-      <Reveal className="mt-14">
-        <div className="grid gap-x-10 gap-y-6 border-t border-line pt-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div>
-            <h4 className="text-base font-medium tracking-tight text-ink sm:text-lg">
-              What a new feature costs
-            </h4>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              A component that needs shared data asks for it by name. No
-              provider to thread through, no props passed through layers that
-              don’t use them, and no second fetch for data already on screen.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              The store and cache behind these demos are about 250 lines in{' '}
-              <code className="font-mono text-xs text-ink">src/case-study/sharing/</code>,
-              small enough to read. A production app would usually use a
-              library such as TanStack Query for the server layer. The model
-              is the same.
-            </p>
-          </div>
-          <CodeExcerpt file="any component" note="usage" source={SHARING_USAGE} />
-        </div>
       </Reveal>
     </CaseSection>
   );
