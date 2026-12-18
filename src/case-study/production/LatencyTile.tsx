@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, cx } from '../../ds';
+import { Button } from '../../ds';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { ThinkingStatus } from '../../components/assistant/ThinkingStatus';
 import { useLoop } from '../../lib/useLoop';
@@ -18,11 +18,11 @@ const SPEEDS: readonly { value: Speed; label: string; ms: number }[] = [
 
 /** Feedback is a function of elapsed time, not of the request's outcome. */
 const LADDER = [
-  { at: 0, label: '0s', note: 'Nothing. Under 400ms a spinner only flashes.' },
-  { at: 400, label: '0.4s', note: 'Acknowledge the request.' },
-  { at: 1500, label: '1.5s', note: 'Show the work, with an honest clock.' },
-  { at: 5000, label: '5s', note: 'Admit it’s slow, while it keeps working.' },
-  { at: 10000, label: '10s', note: 'Offer a way out, and let the reader decide.' },
+  { at: 0, note: 'Nothing. Under 400ms a spinner only flashes.' },
+  { at: 400, note: 'Acknowledge the request.' },
+  { at: 1500, note: 'Show the work, with an honest clock.' },
+  { at: 5000, note: 'Admit it’s slow, while it keeps working.' },
+  { at: 10000, note: 'Offer a way out, and let the reader decide.' },
 ] as const;
 
 const stepFor = (elapsed: number) =>
@@ -167,21 +167,6 @@ export function LatencyTile({ inView }: { inView: boolean }) {
         ) : null}
       </Stage>
 
-      <ol className="m-0 grid list-none grid-cols-5 gap-1 p-0" aria-hidden>
-        {LADDER.map((rung, index) => (
-          <li key={rung.at}>
-            <span
-              className={cx(
-                'block h-1 rounded-control transition-colors duration-200',
-                run.status !== 'idle' && index <= step ? 'bg-accent' : 'bg-line',
-              )}
-            />
-            <span className="mt-1 block font-mono text-xs text-muted">
-              {rung.label}
-            </span>
-          </li>
-        ))}
-      </ol>
       <Readout>
         {run.status === 'done' ? `Answered in ${(run.tookMs / 1000).toFixed(1)}s. ` : ''}
         {LADDER[step].note}
