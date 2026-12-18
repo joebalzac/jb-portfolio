@@ -1,141 +1,89 @@
 import { useReducer, useState } from 'react';
 import { Button, cx } from '../../ds';
 import { sleep } from '../production/api';
+import { Readout, UserBubble } from '../production/shared';
 
 const MAX_CHARS = 280;
-const FILES = ['lease.pdf', 'tour-notes.csv', 'floorplan.png'];
 
 type Draft = {
   text: string;
-  attachments: string[];
-  status: 'editing' | 'sending' | 'failed';
-  error: string | null;
+  status: 'editing' | 'sending' | 'failed' | 'sent';
 };
 
 type DraftEvent =
   | { type: 'edited'; text: string }
-  | { type: 'attached'; name: string }
-  | { type: 'detached'; name: string }
   | { type: 'submitted' }
   | { type: 'sent' }
-  | { type: 'failed'; error: string };
+  | { type: 'failed' };
 
 const INITIAL: Draft = {
   text: 'Who toured Caladan Lofts this week?',
-  attachments: [],
   status: 'editing',
-  error: null,
 };
 
-/**
- * Every transition in one place. Returning the same state object means "this
- * event is not allowed now", which is how editing mid-send becomes impossible
- * rather than merely unlikely.
- */
+/** Every change to the draft in one place. Nothing can edit it mid-send. */
 function reducer(state: Draft, event: DraftEvent): Draft {
   switch (event.type) {
     case 'edited':
       if (state.status === 'sending') return state;
-      return { ...state, text: event.text, status: 'editing', error: null };
-    case 'attached':
-      if (state.status === 'sending' || state.attachments.includes(event.name)) {
-        return state;
-      }
-      return { ...state, attachments: [...state.attachments, event.name] };
-    case 'detached':
-      if (state.status === 'sending') return state;
-      return {
-        ...state,
-        attachments: state.attachments.filter((name) => name !== event.name),
-      };
+      return { text: event.text, status: 'editing' };
     case 'submitted':
-      if (state.status === 'sending') return state;
-      return { ...state, status: 'sending', error: null };
+      return { ...state, status: 'sending' };
     case 'sent':
-      return { ...INITIAL, text: '' };
+      return { text: '', status: 'sent' };
     case 'failed':
-      return { ...state, status: 'failed', error: event.error };
+      return { ...state, status: 'failed' };
   }
 }
 
-export function LocalTile() {
-  const [state, dispatch] = useReducer(reducer, INITIAL);
+/** Owns the draft. The chat hears about it once, through `onSent`. */
+function MessageBox({ onSent }: { onSent: (text: string) => void }) {
+  const [draft, dispatch] = useReducer(reducer, INITIAL);
   const [failNext, setFailNext] = useState(false);
-  const [sentOnce, setSentOnce] = useState(false);
 
-  /* Derived during render. Storing any of these would be a second source of
-     truth that has to be kept in step with the first. */
-  const chars = state.text.length;
-  const tooLong = chars > MAX_CHARS;
-  const canSend =
-    state.status !== 'sending' && state.text.trim().length > 0 && !tooLong;
-  const nextFile = FILES.find((name) => !state.attachments.includes(name));
-
-  const status =
-    state.status === 'sending'
-      ? 'Sending…'
-      : state.status === 'failed'
-        ? 'Didn’t send. Your message is still here.'
-        : tooLong
-          ? 'Too long to send'
-          : canSend
-            ? 'Ready to send'
-            : sentOnce
-              ? 'Sent'
-              : 'Write a message first';
+  const text = draft.text.trim();
+  const tooLong = text.length > MAX_CHARS;
+  const sending = draft.status === 'sending';
+  const canSend = !sending && text.length > 0 && !tooLong;
+  const alert = draft.status === 'failed' || tooLong;
 
   const submit = async () => {
     if (!canSend) return;
     const fail = failNext;
     setFailNext(false);
-    setSentOnce(false);
     dispatch({ type: 'submitted' });
-    await sleep(1400);
+    await sleep(1100);
     if (fail) {
-      dispatch({ type: 'failed', error: 'HTTP 500' });
+      dispatch({ type: 'failed' });
       return;
     }
     dispatch({ type: 'sent' });
-    setSentOnce(true);
+    onSent(text);
   };
 
+  let status = 'Only you can see this draft.';
+  if (sending) status = 'Sending…';
+  else if (draft.status === 'failed') status = 'Didn’t send. Your draft is still here.';
+  else if (draft.status === 'sent') status = 'Sent. Now it’s in the chat.';
+  else if (tooLong) status = `Too long to send. The limit is ${MAX_CHARS} characters.`;
+  else if (!text) status = 'Write a message.';
+
   return (
-    <div className="flex flex-1 flex-col gap-3">
-      <div className="flex flex-col gap-2 rounded-field border border-app-line bg-product-bg p-3">
-        <label className="sr-only" htmlFor="local-draft">
-          Draft
-        </label>
+    <div>
+      <label htmlFor="local-draft">
+        <Readout>message box</Readout>
+      </label>
+      <div className="mt-1 flex flex-col gap-2 rounded-field border border-app-line bg-product-bg p-3">
         <textarea
           id="local-draft"
           rows={2}
-          value={state.text}
-          readOnly={state.status === 'sending'}
-          onChange={(event) => {
-            setSentOnce(false);
-            dispatch({ type: 'edited', text: event.target.value });
-          }}
+          value={draft.text}
+          readOnly={sending}
+          onChange={(event) => dispatch({ type: 'edited', text: event.target.value })}
           className="w-full resize-none bg-transparent text-sm leading-product tracking-product wrap-anywhere text-product placeholder:text-product-muted focus:outline-none"
           placeholder="Write a message"
         />
-        {state.attachments.length > 0 ? (
-          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-            {state.attachments.map((name) => (
-              <li key={name}>
-                <Button size="sm" onClick={() => dispatch({ type: 'detached', name })}>
-                  {name} ×
-                </Button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         <div className="flex flex-wrap items-center gap-1.5">
-          <Button
-            size="sm"
-            disabled={!nextFile}
-            onClick={() => nextFile && dispatch({ type: 'attached', name: nextFile })}
-          >
-            attach a file
-          </Button>
           <Button
             size="sm"
             tone={failNext ? 'active' : 'ghost'}
@@ -151,31 +99,44 @@ export function LocalTile() {
             disabled={!canSend}
             onClick={() => void submit()}
           >
-            {state.status === 'sending' ? 'sending…' : state.status === 'failed' ? 'try again' : 'send'}
+            {sending ? 'sending…' : draft.status === 'failed' ? 'try again' : 'send'}
           </Button>
         </div>
       </div>
-
-      <dl
-        aria-label="What the message box knows"
-        className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-field border border-line bg-card p-3 text-sm"
+      <p
+        role="status"
+        className={cx('m-0 mt-2 text-sm', alert ? 'text-product-alert' : 'text-muted')}
       >
-        <dt className="text-muted">Length</dt>
-        <dd className={cx('m-0 tabular-nums', tooLong ? 'text-product-alert' : 'text-ink')}>
-          {chars} of {MAX_CHARS} characters
-        </dd>
-        <dt className="text-muted">Files</dt>
-        <dd className="m-0 text-ink">
-          {state.attachments.length === 0 ? 'None' : `${state.attachments.length} attached`}
-        </dd>
-        <dt className="text-muted">Status</dt>
-        <dd
-          role="status"
-          className={cx('m-0', state.status === 'failed' ? 'text-product-alert' : 'text-ink')}
-        >
-          {status}
-        </dd>
-      </dl>
+        {status}
+      </p>
+    </div>
+  );
+}
+
+export function LocalTile() {
+  const [messages, setMessages] = useState<{ id: number; text: string }[]>([]);
+
+  return (
+    <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-1 flex-col">
+        <Readout>chat</Readout>
+        <div className="mt-1 flex min-h-24 flex-1 flex-col justify-end gap-2 rounded-field border border-line p-3">
+          {messages.length === 0 ? (
+            <p className="m-auto text-sm text-muted">No messages yet.</p>
+          ) : (
+            messages.map((message) => (
+              <UserBubble key={message.id}>{message.text}</UserBubble>
+            ))
+          )}
+        </div>
+      </div>
+      <MessageBox
+        onSent={(text) =>
+          setMessages((list) =>
+            [...list, { id: (list.at(-1)?.id ?? 0) + 1, text }].slice(-2),
+          )
+        }
+      />
     </div>
   );
 }

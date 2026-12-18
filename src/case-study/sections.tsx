@@ -194,9 +194,9 @@ export function Sharing() {
           Change it once. It updates everywhere.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          The same information often shows up in several places at once, like a
-          tour count in the menu and on the dashboard. These three demos show
-          how I keep every copy in sync.
+          Some information only matters in one place, like a message you’re
+          still writing. Some shows up all over the app, like a tour count in
+          the menu and on the dashboard. These demos show how I handle both.
         </p>
       </Reveal>
 

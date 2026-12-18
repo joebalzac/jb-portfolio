@@ -10,8 +10,8 @@ export function SharingGallery() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Tile
-        label="In one spot"
-        note="Only the message box needs this information, so it stays in the message box. Type, attach a file or send."
+        label="Before you send"
+        note="What you type stays in the message box. The chat doesn’t change until you press send."
         footer="Built with useReducer"
       >
         <LocalTile key={resetToken} />
