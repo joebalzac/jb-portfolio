@@ -15,45 +15,6 @@ export const caseMeta = {
   stack: ['React', 'TypeScript', 'Tailwind', 'Vercel'],
 } as const;
 
-/** The prototype's assumptions, each answered by a tile in section 03. */
-export const happyPathLedger = [
-  {
-    assumes: 'The request succeeds',
-    handles:
-      'Each failure gets its own copy and retry policy, and the question is never lost.',
-  },
-  {
-    assumes: 'The answer comes back quickly',
-    handles:
-      'Feedback escalates with elapsed time, and the wait can always be stopped.',
-  },
-  {
-    assumes: 'The prompt is valid',
-    handles:
-      'Client rules catch what they can. Server rejections land on the same field.',
-  },
-  {
-    assumes: 'The result fits on screen',
-    handles:
-      'Server pages and search, with superseded requests aborted and rows held steady.',
-  },
-  {
-    assumes: 'The thread is short',
-    handles:
-      'History loads upward without moving what you are reading.',
-  },
-  {
-    assumes: 'The response matches the type',
-    handles:
-      'Types vanish at runtime, so the payload is validated at the boundary.',
-  },
-  {
-    assumes: 'Text is as long as the mock',
-    handles:
-      'Clamp, wrap or truncate per surface, with the full value still reachable.',
-  },
-] as const;
-
 /** Where each piece of state lives, and why there and no wider. */
 export const stateHomes = [
   {

@@ -3,7 +3,6 @@ import { AssistantApp } from '../components/assistant/AssistantApp';
 import { AssistantUI } from '../components/projects/AssistantUI';
 import {
   caseMeta,
-  happyPathLedger,
   stateHomes,
 } from '../data/assistant';
 import { ComponentGallery } from './ComponentGallery';
@@ -180,24 +179,6 @@ export function Production() {
           API in the browser: the requests, aborts, retries and validation are
           real code, and the failures are injected so you can trigger them.
         </p>
-      </Reveal>
-
-      <Reveal delay={40} className="mt-12">
-        <dl className="border-t border-line">
-          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 border-b border-line py-3 sm:grid">
-            <dt className={text({ variant: 'eyebrow' })}>the prototype assumes</dt>
-            <dd className={text({ variant: 'eyebrow' })}>production handles</dd>
-          </div>
-          {happyPathLedger.map((row) => (
-            <div
-              key={row.assumes}
-              className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6"
-            >
-              <dt className="text-sm text-muted">{row.assumes}</dt>
-              <dd className="text-sm leading-relaxed text-ink">{row.handles}</dd>
-            </div>
-          ))}
-        </dl>
       </Reveal>
 
       <Reveal delay={60} className="mt-12">
