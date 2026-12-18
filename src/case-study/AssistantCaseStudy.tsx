@@ -11,6 +11,7 @@ import {
   Engineering,
   InteractionDesign,
   ProductExperience,
+  Production,
   Sharing,
 } from './sections';
 
@@ -78,6 +79,7 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
         <CaseHero />
         <ProductExperience />
         <InteractionDesign />
+        <Production />
         <Sharing />
         <Engineering />
       </main>
