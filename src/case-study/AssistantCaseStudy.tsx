@@ -10,9 +10,7 @@ import {
   CaseHero,
   Engineering,
   InteractionDesign,
-  Introduction,
   ProductExperience,
-  Production,
   Sharing,
 } from './sections';
 
@@ -68,7 +66,7 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
 
   return (
     <div className="theme-assistant min-h-screen bg-bg text-ink">
-      <SkipLink href="#intro">Skip to case study</SkipLink>
+      <SkipLink href="#experience">Skip to case study</SkipLink>
 
       <CaseNav onNavigate={onNavigate} />
 
@@ -78,10 +76,8 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
         className={active ? 'pb-28' : undefined}
       >
         <CaseHero />
-        <Introduction />
         <ProductExperience />
         <InteractionDesign />
-        <Production />
         <Sharing />
         <Engineering />
       </main>

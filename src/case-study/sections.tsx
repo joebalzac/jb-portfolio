@@ -4,9 +4,6 @@ import { AssistantUI } from '../components/projects/AssistantUI';
 import {
   architecture,
   caseMeta,
-  collaboration,
-  contributions,
-  happyPathLedger,
   stateHomes,
 } from '../data/assistant';
 import { ComponentGallery } from './ComponentGallery';
@@ -14,7 +11,6 @@ import { useDemoReset } from './presentationContext';
 import { Button, ButtonLink, Chip, Text, text } from '../ds';
 import { CodeExcerpt } from '../ds/CodeExcerpt';
 import { CaseSection, Eyebrow, Reveal, SHELL } from './primitives';
-import { ProductionGallery } from './production/ProductionGallery';
 import { SharingGallery } from './sharing/SharingGallery';
 
 /* ------------------------------------------------------------------ hero */
@@ -96,63 +92,7 @@ export function CaseHero() {
   );
 }
 
-/* --------------------------------------------------------- 01 introduction */
-
-export function Introduction() {
-  return (
-    <CaseSection id="intro" number="01" title="Introduction">
-      <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-        <Reveal>
-          <Eyebrow>what i owned</Eyebrow>
-          <ul className="mt-5 space-y-5">
-            {contributions.mine.map((item) => (
-              <li key={item.label} className="flex items-start gap-3">
-                <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                <span>
-                  <span className="text-sm font-medium text-ink">{item.label}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted">
-                    {item.detail}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={60}>
-          <Eyebrow>what others owned</Eyebrow>
-          <ul className="mt-5 space-y-5">
-            {contributions.others.map((item) => (
-              <li key={item.label} className="flex items-start gap-3">
-                <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-faint" />
-                <span>
-                  <span className="text-sm font-medium text-muted">{item.label}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted">
-                    {item.detail}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-
-      <Reveal className="mt-20">
-        <div className="border-t border-line pt-7">
-          <Eyebrow>{collaboration.title}</Eyebrow>
-          <div className="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-3">
-            {collaboration.body.map((paragraph) => (
-              <p key={paragraph} className="text-sm leading-relaxed text-muted">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </Reveal>
-    </CaseSection>
-  );
-}
-
-/* ---------------------------------------------------- 02 the product experience */
+/* ---------------------------------------------------- 01 the product experience */
 
 export function ProductExperience() {
   const resetToken = useDemoReset();
@@ -164,7 +104,7 @@ export function ProductExperience() {
   const demoKey = `${resetToken}-${localReset}`;
 
   return (
-    <CaseSection id="experience" number="02" title="The product experience">
+    <CaseSection id="experience" number="01" title="The product experience">
       <Reveal>
         <AssistantApp key={demoKey} />
       </Reveal>
@@ -200,11 +140,11 @@ export function ProductExperience() {
   );
 }
 
-/* ------------------------------------------------ 03 components & interactions */
+/* ------------------------------------------------ 02 components & interactions */
 
 export function InteractionDesign() {
   return (
-    <CaseSection id="interaction" number="03" title="Components & interactions">
+    <CaseSection id="interaction" number="02" title="Components & interactions">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
           The pieces on their own. Every tile is the real component, running.
@@ -214,7 +154,7 @@ export function InteractionDesign() {
           <code className="font-mono text-[13px] text-ink">
             src/components/assistant/
           </code>
-          . The app in section 02 is these parts composed — nothing in it is
+          . The app in section 01 is these parts composed — nothing in it is
           bespoke.
         </p>
       </Reveal>
@@ -226,50 +166,7 @@ export function InteractionDesign() {
   );
 }
 
-/* ------------------------------------------------ 04 out of the happy path */
-
-export function Production() {
-  return (
-    <CaseSection id="production" number="04" title="Out of the happy path">
-      <Reveal>
-        <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          A prototype shows the answer. Production has to handle everything
-          else.
-        </h3>
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Sections 02 and 03 run on fixtures that always arrive, on time and in
-          shape. These tiles take that away. Each one runs against a simulated
-          API in the browser: the requests, aborts, retries and validation are
-          real code, and the failures are injected so you can trigger them.
-        </p>
-      </Reveal>
-
-      <Reveal delay={40} className="mt-12">
-        <dl className="border-t border-line">
-          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 border-b border-line py-3 sm:grid">
-            <dt className={text({ variant: 'eyebrow' })}>the prototype assumes</dt>
-            <dd className={text({ variant: 'eyebrow' })}>production handles</dd>
-          </div>
-          {happyPathLedger.map((row) => (
-            <div
-              key={row.assumes}
-              className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6"
-            >
-              <dt className="text-sm text-muted">{row.assumes}</dt>
-              <dd className="text-sm leading-relaxed text-ink">{row.handles}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
-
-      <Reveal delay={60} className="mt-12">
-        <ProductionGallery />
-      </Reveal>
-    </CaseSection>
-  );
-}
-
-/* ---------------------------------------------------------- 05 sharing data */
+/* ---------------------------------------------------------- 03 sharing data */
 
 const SHARING_USAGE = `// Across the app: subscribe to one slice, re-render only when it changes
 const unread = useStore(appStore, (state) => state.unread);
@@ -289,7 +186,7 @@ await mutate(client, {
 
 export function Sharing() {
   return (
-    <CaseSection id="sharing" number="05" title="Sharing data">
+    <CaseSection id="sharing" number="03" title="Sharing data">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
           Every piece of state has one owner. Everything else reads it.
@@ -354,11 +251,11 @@ export function Sharing() {
   );
 }
 
-/* --------------------------------------------- 06 engineering & architecture */
+/* --------------------------------------------- 04 engineering & architecture */
 
 export function Engineering() {
   return (
-    <CaseSection id="engineering" number="06" title="Engineering & architecture">
+    <CaseSection id="engineering" number="04" title="Engineering & architecture">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
           Three structural decisions.
