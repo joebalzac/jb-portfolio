@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { AssistantApp } from '../components/assistant/AssistantApp';
 import { AssistantUI } from '../components/projects/AssistantUI';
-import {
-  caseMeta,
-  stateHomes,
-} from '../data/assistant';
+import { caseMeta } from '../data/assistant';
 import { ComponentGallery } from './ComponentGallery';
 import { useDemoReset } from './presentationContext';
 import { Button, ButtonLink, Chip, Text, text } from '../ds';
@@ -219,28 +216,6 @@ export function Sharing() {
           those that works. The rest is making the wider ones cheap to read
           from, so adding a tenth reader costs the same as adding the first.
         </p>
-      </Reveal>
-
-      <Reveal delay={40} className="mt-12">
-        <dl className="border-t border-line">
-          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,3fr)] gap-6 border-b border-line py-3 sm:grid">
-            <dt className={text({ variant: 'eyebrow' })}>state</dt>
-            <dd className={text({ variant: 'eyebrow' })}>lives in</dd>
-            <dd className={text({ variant: 'eyebrow' })}>because</dd>
-          </div>
-          {stateHomes.map((row) => (
-            <div
-              key={row.state}
-              className="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,3fr)] sm:gap-6"
-            >
-              <dt className="text-sm text-ink">{row.state}</dt>
-              <dd className="font-mono text-xs leading-relaxed text-accent sm:text-sm">
-                {row.home.toLowerCase()}
-              </dd>
-              <dd className="text-sm leading-relaxed text-muted">{row.why}</dd>
-            </div>
-          ))}
-        </dl>
       </Reveal>
 
       <Reveal delay={60} className="mt-12">

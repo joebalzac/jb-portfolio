@@ -15,35 +15,6 @@ export const caseMeta = {
   stack: ['React', 'TypeScript', 'Tailwind', 'Vercel'],
 } as const;
 
-/** Where each piece of state lives, and why there and no wider. */
-export const stateHomes = [
-  {
-    state: 'The draft being typed',
-    home: 'Component',
-    why: 'Nothing else reads it until it is sent.',
-  },
-  {
-    state: 'Whether a menu is open',
-    home: 'Component',
-    why: 'It should disappear with the component.',
-  },
-  {
-    state: '“Ready to send”, character counts',
-    home: 'Derived in render',
-    why: 'Storing them makes a second source of truth to keep in step.',
-  },
-  {
-    state: 'Scope, agent mode, unread count',
-    home: 'App store',
-    why: 'The header, sidebar, thread and composer all read them.',
-  },
-  {
-    state: 'Today’s tours, prospects, threads',
-    home: 'Server cache',
-    why: 'The server owns them. The client holds a copy that knows its age.',
-  },
-] as const;
-
 export const sections = [
   { id: 'experience', number: '01', title: 'The product experience' },
   { id: 'interaction', number: '02', title: 'Components & interactions' },
