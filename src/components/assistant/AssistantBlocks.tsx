@@ -1,11 +1,11 @@
 import type { MessageBlock } from './types';
 
 /**
- * Extracted from the Apollo conversation surface so the interactive demos
+ * Extracted from the assistant conversation surface so the interactive demos
  * reuse the real implementation instead of a lookalike copy.
  */
 
-export function ApolloBlocks({ blocks }: { blocks: MessageBlock[] }) {
+export function AssistantBlocks({ blocks }: { blocks: MessageBlock[] }) {
   return (
     <div className="flex max-w-full flex-col gap-2.5">
       {blocks.map((block, index) => {

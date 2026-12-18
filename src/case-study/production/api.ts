@@ -1,5 +1,5 @@
-import { EXCHANGES } from '../../components/apollo/conversations';
-import type { ChatMessage } from '../../components/apollo/types';
+import { EXCHANGES } from '../../components/assistant/conversations';
+import type { ChatMessage } from '../../components/assistant/types';
 
 /**
  * A simulated API, in the browser.

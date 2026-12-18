@@ -323,14 +323,14 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
               tone={themed ? 'active' : 'ghost'}
               onClick={() => setThemed(true)}
             >
-              apollo
+              ai interface
             </Button>
             <Text variant="mono">
-              {themed ? '.theme-apollo' : ':root'} — same markup, rebound tokens
+              {themed ? '.theme-assistant' : ':root'} — same markup, rebound tokens
             </Text>
           </div>
 
-          <div className={themed ? 'theme-apollo' : undefined}>
+          <div className={themed ? 'theme-assistant' : undefined}>
             <Surface tone="sunken" pad="lg" class="mt-6">
               <div className="flex flex-wrap items-center gap-2">
                 <Button tone="solid">solid</Button>
@@ -354,7 +354,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
           <CodeExcerpt
             file="src/index.css"
             note="theme scope"
-            source={`.theme-apollo {
+            source={`.theme-assistant {
   --color-ink: #0e0d0c;
   --color-muted: #7a7977;
   --color-line: #dddcda;
@@ -444,11 +444,11 @@ Repeated class strings (candidates for a recipe):
           </Surface>
           <Text variant="body" class="mt-6 max-w-2xl">
             The audit found the gaps that built the last two components. Text
-            links were hand-styled in five files, so <code className="font-mono text-[13px] text-ink">Link</code>{' '}
+            links were hand-styled in five files, so <code className="font-mono text-product-chip text-ink">Link</code>{' '}
             exists; the skip-link pairing was copied by hand, so{' '}
-            <code className="font-mono text-[13px] text-ink">SkipLink</code>{' '}
+            <code className="font-mono text-product-chip text-ink">SkipLink</code>{' '}
             does. Adoption went 68% → 86.4% in the same pass.{' '}
-            <code className="font-mono text-[13px] text-ink">--strict</code>{' '}
+            <code className="font-mono text-product-chip text-ink">--strict</code>{' '}
             exits non-zero below the floor, so it can gate CI.
           </Text>
         </Section>
@@ -486,11 +486,11 @@ Repeated class strings (candidates for a recipe):
             Built with Tailwind v4 tokens, no component dependencies.
           </Text>
           <ButtonLink
-            href="/work/apollo"
+            href="/work/ai-interface"
             onClick={(event) => {
               if (!isPlainClick(event)) return;
               event.preventDefault();
-              onNavigate('/work/apollo');
+              onNavigate('/work/ai-interface');
             }}
           >
             see it in use →

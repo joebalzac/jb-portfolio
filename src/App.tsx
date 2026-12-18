@@ -1,4 +1,4 @@
-import { ApolloCaseStudy } from './case-study/ApolloCaseStudy';
+import { AssistantCaseStudy } from './case-study/AssistantCaseStudy';
 import { DesignSystemPage } from './design-system/DesignSystemPage';
 import { Craft } from './components/Craft';
 import { CustomCursor } from './components/CustomCursor';
@@ -32,8 +32,8 @@ function Home({ onNavigate }: { onNavigate: (to: string) => void }) {
 function App() {
   const { path, navigate } = useRoute();
 
-  if (path === '/work/apollo') {
-    return <ApolloCaseStudy onNavigate={navigate} />;
+  if (path === '/work/ai-interface') {
+    return <AssistantCaseStudy onNavigate={navigate} />;
   }
 
   if (path === '/design-system') {

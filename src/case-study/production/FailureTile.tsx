@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '../../ds';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
-import { Composer } from '../../components/apollo/Composer';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { Composer } from '../../components/assistant/Composer';
 import { useLoop } from '../../lib/useLoop';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import {
@@ -49,12 +49,12 @@ const DWELL_MS: Record<Scenario, number> = {
 
 const FAILED_COPY: Partial<Record<ApiErrorKind, { title: string; body: string }>> = {
   server: {
-    title: 'Apollo couldn’t finish that.',
+    title: 'The AI couldn’t finish that.',
     body: `It tried ${MAX_RETRIES + 1} times. Your question is still here, so you can try again.`,
   },
   timeout: {
     title: 'That’s taking too long.',
-    body: 'Apollo stopped waiting so you aren’t stuck. Try again, or narrow the question.',
+    body: 'The AI stopped waiting so you aren’t stuck. Try again, or narrow the question.',
   },
   dropped: {
     title: 'The connection dropped partway through.',
@@ -108,7 +108,7 @@ function WaitNotice({
   }
   if (status.kind === 'rate_limit') {
     return (
-      <Notice title="Apollo is at capacity." actions={stop}>
+      <Notice title="The AI is at capacity." actions={stop}>
         Sending again in {seconds}s, the wait the server asked for.
       </Notice>
     );
@@ -259,7 +259,7 @@ export function FailureTile({ inView }: { inView: boolean }) {
             ) : null}
 
             {partial ? (
-              <ApolloBlocks blocks={[{ type: 'text', text: partial }]} />
+              <AssistantBlocks blocks={[{ type: 'text', text: partial }]} />
             ) : null}
 
             {status.type === 'waiting' ? (

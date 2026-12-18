@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '../../ds';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
-import { userMessageText } from '../../components/apollo/conversations';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { userMessageText } from '../../components/assistant/conversations';
 import {
   fetchHistory,
   HISTORY_TOTAL,
@@ -191,7 +191,7 @@ export function HistoryTile() {
               {message.role === 'user' ? (
                 <UserBubble>{userMessageText(message)}</UserBubble>
               ) : (
-                <ApolloBlocks blocks={message.blocks} />
+                <AssistantBlocks blocks={message.blocks} />
               )}
             </div>
           ))}

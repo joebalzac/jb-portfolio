@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ApolloApp } from '../components/apollo/ApolloApp';
-import { ApolloUI } from '../components/projects/ApolloUI';
+import { AssistantApp } from '../components/assistant/AssistantApp';
+import { AssistantUI } from '../components/projects/AssistantUI';
 import {
   architecture,
   caseMeta,
@@ -8,7 +8,7 @@ import {
   contributions,
   happyPathLedger,
   stateHomes,
-} from '../data/apollo';
+} from '../data/assistant';
 import { ComponentGallery } from './ComponentGallery';
 import { useDemoReset } from './presentationContext';
 import { Button, ButtonLink, Chip, Text, text } from '../ds';
@@ -166,7 +166,7 @@ export function ProductExperience() {
   return (
     <CaseSection id="experience" number="02" title="The product experience">
       <Reveal>
-        <ApolloApp key={demoKey} />
+        <AssistantApp key={demoKey} />
       </Reveal>
 
       {/* Minimal disclosure, kept so nothing here reads as a live integration. */}
@@ -194,7 +194,7 @@ export function ProductExperience() {
       </div>
 
       <Reveal className="mt-8">
-        <ApolloUI key={demoKey} autoplay={autoplay} />
+        <AssistantUI key={demoKey} autoplay={autoplay} />
       </Reveal>
     </CaseSection>
   );
@@ -212,7 +212,7 @@ export function InteractionDesign() {
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           Each one is importable from{' '}
           <code className="font-mono text-[13px] text-ink">
-            src/components/apollo/
+            src/components/assistant/
           </code>
           . The app in section 02 is these parts composed — nothing in it is
           bespoke.

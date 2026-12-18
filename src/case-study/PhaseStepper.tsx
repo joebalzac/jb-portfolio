@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useInView } from '../lib/useInView';
 import { useReducedMotion } from '../lib/useReducedMotion';
-import { ThinkingStatus } from '../components/apollo/ThinkingStatus';
+import { ThinkingStatus } from '../components/assistant/ThinkingStatus';
 import { useDemoReset } from './presentationContext';
 
 /**

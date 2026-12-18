@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 /**
- * Inline icon set for the Apollo app chrome.
+ * Inline icon set for the assistant app chrome.
  *
- * The `/apollo-ui/*.svg` files are `<img>` assets with a baked-in #7A7977
+ * The `/assistant-ui/*.svg` files are `<img>` assets with a baked-in #7A7977
  * stroke, which cannot invert for a white sidebar or a selected row with a
  * purple gradient behind it. These are drawn with `currentColor` instead, so
  * a single `text-*` class recolors them.
@@ -140,8 +140,8 @@ export function AppIcon({
   );
 }
 
-/** The Apollo mark. */
-export function ApolloMark({ className = 'size-[15px]' }: { className?: string }) {
+/** The assistant mark. */
+export function AssistantMark({ className = 'size-[15px]' }: { className?: string }) {
   return (
     <svg
       width="15"

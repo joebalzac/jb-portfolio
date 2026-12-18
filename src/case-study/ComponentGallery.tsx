@@ -2,17 +2,17 @@ import { useRef, useState } from 'react';
 import { Button } from '../ds';
 import { useLoop } from '../lib/useLoop';
 import { useReducedMotion } from '../lib/useReducedMotion';
-import { ApolloBlocks } from '../components/apollo/ApolloBlocks';
-import { Composer } from '../components/apollo/Composer';
-import { CopyButton } from '../components/apollo/CopyButton';
+import { AssistantBlocks } from '../components/assistant/AssistantBlocks';
+import { Composer } from '../components/assistant/Composer';
+import { CopyButton } from '../components/assistant/CopyButton';
 import {
   ActionGlyph,
   type ActionGlyphType,
-} from '../components/apollo/ThinkingStatus';
-import { EXCHANGES } from '../components/apollo/conversations';
-import { Dropdown } from '../components/apollo/Dropdown';
-import { AGENT_MODES, SCOPES } from '../components/apollo/options';
-import type { MessageBlock } from '../components/apollo/types';
+} from '../components/assistant/ThinkingStatus';
+import { EXCHANGES } from '../components/assistant/conversations';
+import { Dropdown } from '../components/assistant/Dropdown';
+import { AGENT_MODES, SCOPES } from '../components/assistant/options';
+import type { MessageBlock } from '../components/assistant/types';
 import { ToolCallStack } from '../components/craft/ToolCallStack';
 import { PhaseStepper } from './PhaseStepper';
 import { Tile } from './Tile';
@@ -154,7 +154,7 @@ function BlocksTile({ inView }: { inView: boolean }) {
       </div>
       <div className="min-h-38 rounded-lg border border-app-line bg-white p-3.5">
         <div key={index} className="motion-safe:animate-message-enter">
-          <ApolloBlocks blocks={[active.block]} />
+          <AssistantBlocks blocks={[active.block]} />
         </div>
       </div>
     </div>
@@ -224,7 +224,7 @@ function CopyTile({ inView }: { inView: boolean }) {
     <div className="flex flex-col gap-3">
       <div className="max-h-44 overflow-hidden rounded-lg border border-app-line bg-white p-3.5">
         <div key={index} className="motion-safe:animate-message-enter">
-          <ApolloBlocks blocks={[sample.block]} />
+          <AssistantBlocks blocks={[sample.block]} />
         </div>
       </div>
       <div className="flex items-center justify-between gap-3">

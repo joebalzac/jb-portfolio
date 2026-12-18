@@ -1,15 +1,15 @@
 /**
- * Case-study content for /work/apollo.
+ * Case-study content for /work/ai-interface.
  *
  * Single source of truth for copy so the section components stay presentational.
  */
 
 export const caseMeta = {
-  eyebrow: 'case study / eliseai',
+  eyebrow: 'case study / ai interface',
   headline:
     'Designing AI interactions that feel clear, responsive, and intuitive.',
   standfirst:
-    'Apollo is an AI assistant built into the software property teams already live in. Its hardest design problems are not visual — they are temporal. A person asks a question, and then has to trust a system that pauses, plans, calls tools, and changes its mind in public.',
+    'This is an AI interface built into the software property teams already live in. Its hardest design problems are not visual — they are temporal. A person asks a question, and then has to trust a system that pauses, plans, calls tools, and changes its mind in public.',
   role: 'Design engineer — interaction design co-owned, frontend implementation mine',
   team: 'Product designer, full-stack engineer, agent/platform team',
   stack: ['React 19', 'TypeScript', 'Tailwind v4', 'Vite'],
@@ -43,7 +43,7 @@ export const contributions: { mine: Contribution[]; others: Contribution[] } = {
     {
       label: 'Marketing implementation',
       detail:
-        'Frontend implementation of the public Apollo marketing experience.',
+        'Frontend implementation of the public marketing experience.',
     },
   ],
   others: [
@@ -95,10 +95,10 @@ export const architecture: ArchitectureNote[] = [
     id: 'block-model',
     title: 'Model the response, not the markup',
     body:
-      'Apollo answers in several shapes — prose, checklists, tables, drafted messages, action chips. Rather than a component per shape, a response is a discriminated union with one exhaustive renderer: a new answer type is a data change, and a missing case is a build error rather than a blank space in production.',
+      'The assistant answers in several shapes — prose, checklists, tables, drafted messages, action chips. Rather than a component per shape, a response is a discriminated union with one exhaustive renderer: a new answer type is a data change, and a missing case is a build error rather than a blank space in production.',
     code: {
       lang: 'ts',
-      file: 'src/components/apollo/types.ts',
+      file: 'src/components/assistant/types.ts',
       startLine: 12,
       source: `export type MessageBlock =
   | { type: "text"; text: string }
@@ -112,18 +112,18 @@ export const architecture: ArchitectureNote[] = [
     id: 'layer',
     title: 'One primitive layer, two chromes',
     body:
-      'Everything shared lives in `src/components/apollo/` — the renderer, the composer, the menus, the fixtures. The in-product app and the marketing carousel compose the same parts and share no layout at all, so a restyle is a chrome change rather than a fork of the conversation logic.',
+      'Everything shared lives in `src/components/assistant/` — the renderer, the composer, the menus, the fixtures. The in-product app and the marketing carousel compose the same parts and share no layout at all, so a restyle is a chrome change rather than a fork of the conversation logic.',
   },
   {
     id: 'theming',
     title: 'Re-theming by token, not by rewrite',
     body:
-      'Tailwind v4 compiles every colour utility to `var(--color-*)`. Rebinding seven variables on a single wrapper re-themes the entire subtree, so components originally written against the portfolio palette adopt Apollo’s without being touched.',
+      'Tailwind v4 compiles every colour utility to `var(--color-*)`. Rebinding seven variables on a single wrapper re-themes the entire subtree, so components originally written against the portfolio palette adopt the product’s without being touched.',
     code: {
       lang: 'css',
       file: 'src/index.css',
       note: 'theme scope',
-      source: `.theme-apollo {
+      source: `.theme-assistant {
   --color-ink: #0e0d0c;
   --color-muted: #7a7977;
   --color-line: #dddcda;

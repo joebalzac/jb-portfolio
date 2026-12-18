@@ -19,7 +19,7 @@ const SRC = join(ROOT, 'src');
 const EXCLUDE = [join('src', 'ds'), join('src', 'design-system')];
 
 /** Product chrome is a deliberately separate skin; see ds/README.md. */
-const OUT_OF_SCOPE = [join('src', 'components', 'apollo')];
+const OUT_OF_SCOPE = [join('src', 'components', 'assistant')];
 
 const DS_COMPONENTS = [
   'Button', 'ButtonLink', 'IconButton', 'Chip', 'Surface', 'Panel', 'Text', 'CodeExcerpt',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../ds';
-import { Composer } from '../../components/apollo/Composer';
+import { Composer } from '../../components/assistant/Composer';
 import { ApiError, isAbort, submitPrompt } from './api';
 import { Readout } from './shared';
 

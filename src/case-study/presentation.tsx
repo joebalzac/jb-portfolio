@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { sections, type SectionId } from '../data/apollo';
+import { sections, type SectionId } from '../data/assistant';
 import { PresentationContext } from './presentationContext';
 
 function scrollToSection(id: SectionId, instant: boolean) {

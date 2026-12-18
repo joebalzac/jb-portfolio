@@ -19,7 +19,7 @@ check that it does not happen again.
 
 **In scope** — everything in the portfolio and case-study layer.
 
-**Out of scope** — `src/components/apollo/`. That is a deliberate imitation of
+**Out of scope** — `src/components/assistant/`. That is a deliberate imitation of
 someone else's product UI, with its own `product-*` and `app-*` tokens. Mixing
 it into this system would mean one of the two had to compromise. The audit
 excludes it for that reason, not because it was forgotten.
@@ -42,6 +42,14 @@ the component is wrong, not that the convention is.
   exports only components (React Fast Refresh needs that).
 - Components name tokens, never raw values. A hex code in `src/ds/` fails
   `npm run ds:test`.
+- So does everything else. `npm run ds:tokens` runs before every build and
+  fails on a new arbitrary value (`text-[13px]`, `bg-[#fff]`, `rounded-[10px]`)
+  or a Tailwind palette colour (`text-white`, `bg-gray-100`). Use a token from
+  `@theme` in `index.css`, or add one there. Layout values with no token to
+  reach for — widths, grid tracks, offsets — are exempt.
+- Existing raw values are frozen per file in `scripts/ds-tokens-baseline.json`.
+  A file can lose them, never gain them. After paying some down, run
+  `npm run ds:tokens -- --update` to lock the lower count in.
 
 ## Contributing
 

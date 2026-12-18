@@ -66,7 +66,7 @@ export function ProductionGallery() {
       <Tile
         label="When the text is long"
         note="The mock's copy was written to fit. Real titles, links and notes aren't. Same content, same box, before and after."
-        footer="The production side is the real SuggestionCard and ApolloBlocks from section 02, which now carry these fixes"
+        footer="The production side is the real SuggestionCard and AssistantBlocks from section 02, which now carry these fixes"
         span
       >
         <OverflowTile key={resetToken} />

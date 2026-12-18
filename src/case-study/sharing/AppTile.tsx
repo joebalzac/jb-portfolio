@@ -8,7 +8,7 @@ import {
   type RefObject,
 } from 'react';
 import { Button } from '../../ds';
-import { AGENT_MODES, SCOPES } from '../../components/apollo/options';
+import { AGENT_MODES, SCOPES } from '../../components/assistant/options';
 import { Readout, Segmented } from '../production/shared';
 import { createStore, useStore, type Store } from './store';
 import { useRenderFlash } from './useRenderFlash';

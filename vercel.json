@@ -1,7 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, noimageindex" }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/prism", "destination": "https://prism-three-mauve.vercel.app/", "permanent": false },
     { "source": "/prism/:path*", "destination": "https://prism-three-mauve.vercel.app/", "permanent": false }
   ],
-  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!assets/|img/|assistant-ui/|favicon|robots).*)", "destination": "/index.html" }]
 }

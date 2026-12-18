@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 /**
  * Minimal History API router.
  *
- * The site is a single scrolling page plus one real URL (/work/apollo), so a
+ * The site is a single scrolling page plus one real URL (/work/ai-interface), so a
  * routing library would be a dependency bought for one route. This hook is the
  * whole router: read the path, subscribe to popstate, push on navigate.
  *

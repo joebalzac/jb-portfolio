@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Footer } from '../components/Footer';
-import { sections } from '../data/apollo';
+import { sections } from '../data/assistant';
 import { Button, Link, SkipLink } from '../ds';
 import { isPlainClick } from '../lib/useRoute';
 import { PresentationBar } from './PresentationBar';
@@ -67,7 +67,7 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
   const { active } = usePresentation();
 
   return (
-    <div className="theme-apollo min-h-screen bg-bg text-ink">
+    <div className="theme-assistant min-h-screen bg-bg text-ink">
       <SkipLink href="#intro">Skip to case study</SkipLink>
 
       <CaseNav onNavigate={onNavigate} />
@@ -92,14 +92,14 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
   );
 }
 
-export function ApolloCaseStudy({
+export function AssistantCaseStudy({
   onNavigate,
 }: {
   onNavigate: (to: string) => void;
 }) {
   useEffect(() => {
     const previous = document.title;
-    document.title = 'apollo — case study | joseph balzac';
+    document.title = 'ai interface — case study | joseph balzac';
     return () => {
       document.title = previous;
     };
