@@ -15,65 +15,6 @@ export const caseMeta = {
   stack: ['React', 'TypeScript', 'Tailwind', 'Vercel'],
 } as const;
 
-export type ArchitectureNote = {
-  id: string;
-  title: string;
-  body: string;
-  code?: {
-    lang: string;
-    file: string;
-    /** Present only when the snippet is contiguous and verbatim. */
-    startLine?: number;
-    /** Shown instead of a line range for an abridged snippet. */
-    note?: string;
-    source: string;
-  };
-  takeaway?: string;
-};
-
-export const architecture: ArchitectureNote[] = [
-  {
-    id: 'block-model',
-    title: 'Model the response, not the markup',
-    body:
-      'The assistant answers in several shapes — prose, checklists, tables, drafted messages, action chips. Rather than a component per shape, a response is a discriminated union with one exhaustive renderer: a new answer type is a data change, and a missing case is a build error rather than a blank space in production.',
-    code: {
-      lang: 'ts',
-      file: 'src/components/assistant/types.ts',
-      startLine: 12,
-      source: `export type MessageBlock =
-  | { type: "text"; text: string }
-  | { type: "list"; ordered?: boolean; items: string[] }
-  | { type: "table"; columns: string[]; rows: string[][] }
-  | { type: "draft"; text: string }
-  | { type: "actions"; items: string[] };`,
-    },
-  },
-  {
-    id: 'layer',
-    title: 'One primitive layer, two chromes',
-    body:
-      'Everything shared lives in `src/components/assistant/` — the renderer, the composer, the menus, the fixtures. The in-product app and the marketing carousel compose the same parts and share no layout at all, so a restyle is a chrome change rather than a fork of the conversation logic.',
-  },
-  {
-    id: 'theming',
-    title: 'Re-theming by token, not by rewrite',
-    body:
-      'Tailwind v4 compiles every colour utility to `var(--color-*)`. Rebinding seven variables on a single wrapper re-themes the entire subtree, so components originally written against the portfolio palette adopt the product’s without being touched.',
-    code: {
-      lang: 'css',
-      file: 'src/index.css',
-      note: 'theme scope',
-      source: `.theme-assistant {
-  --color-ink: #0e0d0c;
-  --color-muted: #7a7977;
-  --color-line: #dddcda;
-  --color-accent: #6b4fff;
-}`,
-    },
-  },
-];
-
 /** The prototype's assumptions, each answered by a tile in section 03. */
 export const happyPathLedger = [
   {
@@ -147,7 +88,6 @@ export const sections = [
   { id: 'interaction', number: '02', title: 'Components & interactions' },
   { id: 'production', number: '03', title: 'Out of the happy path' },
   { id: 'sharing', number: '04', title: 'Sharing data' },
-  { id: 'engineering', number: '05', title: 'Engineering & architecture' },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];

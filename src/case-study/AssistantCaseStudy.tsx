@@ -8,7 +8,6 @@ import { PresentationProvider } from './presentation';
 import { usePresentation } from './presentationContext';
 import {
   CaseHero,
-  Engineering,
   InteractionDesign,
   ProductExperience,
   Production,
@@ -81,7 +80,6 @@ function CaseStudyBody({ onNavigate }: { onNavigate: (to: string) => void }) {
         <InteractionDesign />
         <Production />
         <Sharing />
-        <Engineering />
       </main>
 
       {active ? null : <Footer />}

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AssistantApp } from '../components/assistant/AssistantApp';
 import { AssistantUI } from '../components/projects/AssistantUI';
 import {
-  architecture,
   caseMeta,
   happyPathLedger,
   stateHomes,
@@ -44,9 +43,6 @@ export function CaseHero() {
               >
                 →
               </span>
-            </ButtonLink>
-            <ButtonLink href="#engineering" size="lg">
-              Read the architecture
             </ButtonLink>
           </div>
         </Reveal>
@@ -292,48 +288,6 @@ export function Sharing() {
           <CodeExcerpt file="any component" note="usage" source={SHARING_USAGE} />
         </div>
       </Reveal>
-    </CaseSection>
-  );
-}
-
-/* --------------------------------------------- 05 engineering & architecture */
-
-export function Engineering() {
-  return (
-    <CaseSection id="engineering" number="05" title="Engineering & architecture">
-      <Reveal>
-        <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          Three structural decisions.
-        </h3>
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          React 19 and TypeScript, Tailwind v4 for tokens, Vite to build. No
-          router, no animation library, no state library — the interesting work
-          was in modelling and composition, not in dependencies.
-        </p>
-      </Reveal>
-
-      <div className="mt-14 space-y-14">
-        {architecture.map((note, index) => (
-          <Reveal key={note.id} delay={index === 0 ? 0 : 40}>
-            <article className="border-t border-line pt-7">
-              <h4 className="text-base font-medium tracking-tight text-ink sm:text-lg">
-                {note.title}
-              </h4>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                {note.body}
-              </p>
-              {note.code ? (
-                <CodeExcerpt
-                  file={note.code.file}
-                  startLine={note.code.startLine}
-                  note={note.code.note}
-                  source={note.code.source}
-                />
-              ) : null}
-            </article>
-          </Reveal>
-        ))}
-      </div>
     </CaseSection>
   );
 }
