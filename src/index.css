@@ -30,7 +30,7 @@
   --color-product-label: #3f3e3c;
   --color-product-pill: #3a3a3b;
   --color-product-online: #47c47d;
-  /* Apollo application chrome — the in-product surface, distinct from the
+  /* Assistant application chrome — the in-product surface, distinct from the
      marketing stage. Values taken from the shipped app. */
   --color-app-ink: #111827;
   --color-app-muted: #6b7280;
@@ -174,7 +174,7 @@
 }
 
 /**
- * Rebinds the portfolio scale to Apollo's product palette.
+ * Rebinds the portfolio scale to the assistant's product palette.
  *
  * Every Tailwind v4 color utility resolves through `var(--color-*)`, so
  * scoping the variables on one wrapper re-themes the whole subtree — the
@@ -182,7 +182,7 @@
  * (ThinkingTrace, ToolCallStack, Footer) adopt the product colors without a
  * single class change.
  */
-.theme-apollo {
+.theme-assistant {
   --color-bg: #fdfcfb;
   --color-ink: #0e0d0c;
   --color-muted: #7a7977;
@@ -200,8 +200,8 @@
   margin-inline: auto;
 }
 
-/* Apollo brand gradient — the highlighted nav item on the marketing surface. */
-@utility bg-apollo-gradient {
+/* Assistant brand gradient — the highlighted nav item on the marketing surface. */
+@utility bg-assistant-gradient {
   background: linear-gradient(
     231.21deg,
     rgb(74, 18, 226) 0%,

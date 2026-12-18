@@ -1,11 +1,7 @@
 import type { WorkItem } from '../../data/site';
-import { EliseAiLogo } from './EliseAiLogo';
 
 type WorkCoverProps = {
-  item: Pick<
-    WorkItem,
-    'name' | 'cover' | 'coverLogo' | 'coverLogoColor' | 'brandTone'
-  >;
+  item: Pick<WorkItem, 'name' | 'cover' | 'brandTone'>;
   className?: string;
 };
 
@@ -27,8 +23,6 @@ function SparkIcon({ className }: { className?: string }) {
 
 export function WorkCover({ item, className = '' }: WorkCoverProps) {
   const brandTone = item.brandTone ?? 'soft';
-  const logoColor = item.coverLogoColor ?? '#ffffff';
-  const isDarkLogo = logoColor.toLowerCase() !== '#ffffff';
   const gradientOnly = !item.cover && brandTone === 'dark';
 
   return (
@@ -52,20 +46,8 @@ export function WorkCover({ item, className = '' }: WorkCoverProps) {
             className="absolute inset-0 h-full w-full scale-[1.02] object-cover"
           />
           <div
-            className={
-              isDarkLogo
-                ? 'absolute inset-0 bg-linear-to-t from-[#181819]/5 via-transparent to-transparent'
-                : 'absolute inset-0 bg-linear-to-t from-ink/8 via-transparent to-transparent'
-            }
+            className="absolute inset-0 bg-linear-to-t from-ink/8 via-transparent to-transparent"
           />
-          {item.coverLogo === 'eliseai' ? (
-            <div className="relative z-10 flex items-center justify-center">
-              <EliseAiLogo
-                className="h-4 w-auto drop-shadow-sm sm:h-5"
-                style={{ color: logoColor }}
-              />
-            </div>
-          ) : null}
         </>
       ) : gradientOnly ? (
         <>

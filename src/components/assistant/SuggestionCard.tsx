@@ -1,7 +1,7 @@
 import { AppIcon, StarsIcon } from './AppIcon';
 
 /**
- * Apollo's suggestion card.
+ * the assistant's suggestion card.
  *
  * Geometry taken from the shipped `.atlas-suggestion-card`: 12px radius, 14px
  * gap, 14px/16px padding, and a container query at 480px that switches the

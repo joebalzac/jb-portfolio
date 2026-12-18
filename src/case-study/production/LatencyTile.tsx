@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
-import { ThinkingStatus } from '../../components/apollo/ThinkingStatus';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { ThinkingStatus } from '../../components/assistant/ThinkingStatus';
 import { useLoop } from '../../lib/useLoop';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { isAbort, waitForReply } from './api';
@@ -150,7 +150,7 @@ export function LatencyTile({ inView }: { inView: boolean }) {
 
         {run.status === 'done' ? (
           <div className="motion-safe:animate-message-enter">
-            <ApolloBlocks blocks={[{ type: 'text', text: run.text }]} />
+            <AssistantBlocks blocks={[{ type: 'text', text: run.text }]} />
           </div>
         ) : null}
 

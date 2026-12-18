@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import type { WorkImage, WorkItem, WorkSection } from '../../data/site';
-import { ApolloUI } from '../projects/ApolloUI';
+import { AssistantUI } from '../projects/AssistantUI';
 import { WorkCover } from './WorkCover';
 
 type WorkDetailProps = {
@@ -144,8 +144,6 @@ function MediaSection({
           item={{
             name: itemName,
             cover: section.cover,
-            coverLogo: section.coverLogo,
-            coverLogoColor: section.coverLogoColor,
             brandTone: 'soft',
           }}
           className="aspect-16/10"
@@ -209,7 +207,7 @@ export function WorkDetail({ item, onClose }: WorkDetailProps) {
       aria-label={`${item.name} case study`}
       onClick={handleSurfaceClick}
       className={
-        item.demo === 'apollo'
+        item.demo === 'assistant'
           ? 'flex flex-col gap-12'
           : 'grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
       }
@@ -247,8 +245,8 @@ export function WorkDetail({ item, onClose }: WorkDetailProps) {
       </div>
 
       <div className="space-y-16">
-        {item.demo === 'apollo' ? (
-          <ApolloUI />
+        {item.demo === 'assistant' ? (
+          <AssistantUI />
         ) : (
           sections.map((section, i) => (
             <MediaSection

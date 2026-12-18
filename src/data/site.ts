@@ -2,7 +2,7 @@ export const profile = {
   name: 'joseph balzac',
   lines: [
     'design engineer building ai-native products.',
-    'currently building agents at eliseai.',
+    'currently building agents.',
   ],
   location: 'nyc',
   github: 'https://github.com/joebalzac',
@@ -24,8 +24,6 @@ export type WorkImage = {
 
 export type WorkSection = {
   cover?: string;
-  coverLogo?: 'eliseai';
-  coverLogoColor?: string;
   hero?: WorkImage;
   images: WorkImage[];
 };
@@ -37,25 +35,23 @@ export type WorkItem = {
   images: WorkImage[];
   sections?: WorkSection[];
   cover?: string;
-  coverLogo?: 'eliseai';
-  coverLogoColor?: string;
   brandTone?: 'dark' | 'soft';
   url?: string;
   /** Real URL for items that live on their own route. */
   href?: string;
-  demo?: 'apollo';
+  demo?: 'assistant';
   plainMedia?: boolean;
 };
 
 export const work: WorkItem[] = [
   {
-    name: 'Apollo UI',
+    name: 'AI Interface',
     description:
       'a role-aware chat surface — leasing, maintenance, community, and leadership, each in its own thread.',
     brandTone: 'soft',
-    cover: '/img/eliseai/apollo-ui.png',
-    href: '/work/apollo',
-    demo: 'apollo',
+    cover: '/img/ai-platform/ai-interface.png',
+    href: '/work/ai-interface',
+    demo: 'assistant',
     whatIDid: [
       'built the persona carousel so each role types a prompt, plans, and answers in character.',
       'designed the chat blocks for drafts, tables, checklists, and follow-up actions.',
@@ -78,11 +74,10 @@ export const work: WorkItem[] = [
     images: [],
   },
   {
-    name: 'EliseAI',
+    name: 'AI Platform',
     description: 'design, website, ux, engineering and everything in between.',
     brandTone: 'dark',
-    cover: '/img/eliseai/cover-graphic.png',
-    coverLogo: 'eliseai',
+    cover: '/img/ai-platform/cover-graphic.png',
     whatIDid: [
       'shipped across the stack, taking features from design to production.',
       'shipped agentic chat frontend, proactive meeting briefs and reminders.',
@@ -92,31 +87,25 @@ export const work: WorkItem[] = [
     ],
     images: [
       {
-        src: '/img/eliseai/homepage.png',
+        src: '/img/ai-platform/homepage.jpg',
         caption: 'homepage',
         description:
           'marketing site hero — ai that improves how we live, for property and healthcare.',
       },
       {
-        src: '/img/eliseai/voiceai.png',
+        src: '/img/ai-platform/voiceai.jpg',
         caption: 'voiceai',
         description:
-          'mobile elise answering leasing calls and booking tours in real time.',
+          'mobile ai answering leasing calls and booking tours in real time.',
       },
       {
-        src: '/img/eliseai/beyond-lofts.png',
+        src: '/img/ai-platform/beyond-lofts.png',
         caption: 'beyond lofts',
         description:
           'leasing chat on a property site — tours, questions, and resident help in one thread.',
       },
       {
-        src: '/img/eliseai/demo-request.png',
-        caption: 'demo request',
-        description:
-          'demo funnel with social proof and a short getting-started form.',
-      },
-      {
-        src: '/img/eliseai/product-demo.png',
+        src: '/img/ai-platform/product-demo.png',
         caption: 'product demo',
         description:
           'interactive product demo — housing and healthcare flows side by side.',
@@ -126,11 +115,9 @@ export const work: WorkItem[] = [
   {
     name: 'One AI',
     description:
-      'eliseai manages the entire renter lifecycle in one connected system.',
+      'one ai manages the entire renter lifecycle in one connected system.',
     brandTone: 'soft',
-    cover: '/img/eliseai/blue-fade.png',
-    coverLogo: 'eliseai',
-    coverLogoColor: '#ffffff',
+    cover: '/img/ai-platform/blue-fade.png',
     plainMedia: true,
     whatIDid: [
       'designed the one ai lifecycle story across inquiry, tour, and renewal.',
@@ -141,26 +128,26 @@ export const work: WorkItem[] = [
     sections: [
       {
         hero: {
-          src: '/img/eliseai/one-ai.png',
+          src: '/img/ai-platform/one-ai.jpg',
           caption: 'one ai',
           description:
             'one connected system across the renter lifecycle — inquiry to renewal.',
         },
         images: [
           {
-            src: '/img/eliseai/convo-inquiry.png',
+            src: '/img/ai-platform/convo-inquiry.jpg',
             caption: 'inquiry',
             description:
               'voice + leasing handoff — waitlists, sister communities, and next steps in one thread.',
           },
           {
-            src: '/img/eliseai/convo-tour.png',
+            src: '/img/ai-platform/convo-tour.jpg',
             caption: 'tour & apply',
             description:
               'ai-guided tours in chat, highlighting what makes the unit special.',
           },
           {
-            src: '/img/eliseai/convo-renewal.png',
+            src: '/img/ai-platform/convo-renewal.jpg',
             caption: 'renewal',
             description:
               'sentiment-aware renewal offers when the resident is most likely to stay.',

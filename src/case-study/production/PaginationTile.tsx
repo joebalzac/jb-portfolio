@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { isAbort, listProspects, type ProspectPage } from './api';
 import { Notice, Readout } from './shared';
 
@@ -181,7 +181,7 @@ export function PaginationTile() {
                   pending && 'opacity-50',
                 )}
               >
-                <ApolloBlocks
+                <AssistantBlocks
                   blocks={[
                     {
                       type: 'table',

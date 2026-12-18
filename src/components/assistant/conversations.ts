@@ -1,7 +1,7 @@
 import type { ChatMessage, MessageBlock, Persona } from './types';
 
 /**
- * Extracted from the Apollo conversation surface so the interactive demos
+ * Extracted from the assistant conversation surface so the interactive demos
  * reuse the real implementation instead of a lookalike copy.
  */
 
@@ -14,7 +14,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     title: "Maintenance Tech",
-    subtitle: "Hands on the repair, Apollo handles the rest.",
+    subtitle: "Hands on the repair, AI handles the rest.",
     prompt:
       "Unit 204 is having an issue with the disposal. What should I look at first?",
   },
@@ -44,7 +44,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         {
           type: "text",
@@ -54,7 +54,7 @@ export const EXCHANGES: ChatMessage[][] = [
     },
     { role: "user", blocks: [{ type: "text", text: "Yes." }] },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         {
           type: "text",
@@ -69,7 +69,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         {
           type: "text",
@@ -83,7 +83,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     { role: "user", blocks: [{ type: "text", text: "Send it." }] },
-    { role: "apollo", blocks: [{ type: "text", text: "Sent." }] },
+    { role: "assistant", blocks: [{ type: "text", text: "Sent." }] },
   ],
   [
     {
@@ -96,7 +96,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         {
           type: "text",
@@ -137,7 +137,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         { type: "text", text: "You've got two upcoming June move-ins:" },
         {
@@ -181,7 +181,7 @@ export const EXCHANGES: ChatMessage[][] = [
       ],
     },
     {
-      role: "apollo",
+      role: "assistant",
       blocks: [
         {
           type: "text",

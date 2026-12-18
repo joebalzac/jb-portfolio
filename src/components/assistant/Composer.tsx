@@ -6,7 +6,7 @@ import { Dropdown } from './Dropdown';
 import { SCOPES } from './options';
 
 /**
- * The Apollo app composer.
+ * The assistant app composer.
  *
  * Auto-grows to the content up to a cap, then scrolls — a composer that grows
  * without limit pushes the conversation off screen, which is the thing the
@@ -114,7 +114,7 @@ export function Composer({
       ) : null}
 
       <label className="sr-only" htmlFor={fieldId}>
-        Message Apollo
+        Message the AI
       </label>
       <textarea
         id={fieldId}
@@ -124,7 +124,7 @@ export function Composer({
         disabled={busy}
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? messageId : undefined}
-        placeholder={busy ? 'Apollo is working…' : placeholder}
+        placeholder={busy ? 'AI is working…' : placeholder}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey) {

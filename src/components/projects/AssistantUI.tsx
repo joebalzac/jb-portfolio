@@ -18,16 +18,16 @@ import {
   THINKING_MS,
   TYPE_INTERVAL_MS,
   typingDurationMs,
-} from "../apollo/timing";
-import { ApolloBlocks } from "../apollo/ApolloBlocks";
-import { NAV, DESKTOP_STAGE, MOBILE_STAGE } from "../apollo/chrome";
-import { EXCHANGES, PERSONAS, userMessageText } from "../apollo/conversations";
-import { ThinkingStatus } from "../apollo/ThinkingStatus";
-import type { ChatMessage } from "../apollo/types";
-import { UiIcon } from "../apollo/UiIcon";
+} from "../assistant/timing";
+import { AssistantBlocks } from "../assistant/AssistantBlocks";
+import { NAV, DESKTOP_STAGE, MOBILE_STAGE } from "../assistant/chrome";
+import { EXCHANGES, PERSONAS, userMessageText } from "../assistant/conversations";
+import { ThinkingStatus } from "../assistant/ThinkingStatus";
+import type { ChatMessage } from "../assistant/types";
+import { UiIcon } from "../assistant/UiIcon";
 
 function thinksBeforeReply(messages: ChatMessage[], index: number) {
-  return messages[index]?.role === "apollo";
+  return messages[index]?.role === "assistant";
 }
 
 function slideDurationMs(messages: ChatMessage[]) {
@@ -201,9 +201,9 @@ function ConversationPreview({
         ) : (
           <div
             className="flex w-full flex-col motion-safe:animate-message-enter"
-            key={`apollo-${index}`}
+            key={`assistant-${index}`}
           >
-            <ApolloBlocks blocks={message.blocks} />
+            <AssistantBlocks blocks={message.blocks} />
           </div>
         ),
       )}
@@ -226,7 +226,7 @@ function ConversationPreview({
  * by the case study so a live walkthrough can hold on one persona. Hover and
  * off-screen pausing still apply on top of it.
  */
-export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
+export function AssistantUI({ autoplay = true }: { autoplay?: boolean } = {}) {
   const rootRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [inView, setInView] = useState(false);
@@ -338,7 +338,7 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
     <section
       ref={rootRef}
       data-interactive
-      aria-label="Apollo for every role"
+      aria-label="AI interface for every role"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="flex w-full flex-col gap-8 text-product max-panel:gap-0"
@@ -352,7 +352,7 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
       <div
         className="relative h-[min(520px,70vh)] overflow-hidden rounded-product bg-white bg-cover bg-center inset-shadow-stage max-panel:order-[calc(var(--active)*2+2)] max-panel:my-4 panel:h-150 panel:rounded-xl"
         style={{
-          /* Brand tint sits under the remote backdrop, so a blocked CDN or a
+          /* Brand tint sits under the backdrop image, so a
              bad network degrades to an intentional surface rather than a hole.
              The demo itself — chrome, icons, conversation — is entirely local. */
           backgroundColor: "#ebe8f2",
@@ -364,7 +364,7 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
         tabIndex={0}
       >
         <p className="sr-only">
-          {current.title}: {current.subtitle} Illustrative demo of the Apollo
+          {current.title}: {current.subtitle} Illustrative demo of the AI
           conversation surface, playing the prompt “{current.prompt}” with
           scripted responses.
         </p>
@@ -374,13 +374,13 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
           <div className="flex h-full w-full overflow-hidden rounded-product bg-product-bg shadow-product panel:rounded-xl">
             <div className="flex h-full w-10 shrink-0 flex-col overflow-hidden bg-product text-white">
               <div className="grid h-10.75 shrink-0 place-items-center">
-                <UiIcon src="/apollo-ui/chevron-double-right.svg" className="size-3.5" />
+                <UiIcon src="/assistant-ui/chevron-double-right.svg" className="size-3.5" />
               </div>
               <div className="flex min-h-0 flex-1 flex-col gap-0.75 overflow-hidden p-1.5">
                 {NAV.map((item) => (
                   <span
                     className={`grid size-6.75 shrink-0 place-items-center rounded-product-mark ${
-                      "active" in item && item.active ? "bg-apollo-gradient" : ""
+                      "active" in item && item.active ? "bg-assistant-gradient" : ""
                     }`}
                     key={item.label}
                   >
@@ -390,10 +390,10 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
               </div>
               <div className="flex h-21.25 shrink-0 flex-col items-center justify-center gap-1.5 p-3.25">
                 <span className="grid size-6.75 place-items-center rounded-full bg-product-pill">
-                  <UiIcon src="/apollo-ui/question.svg" className="size-3.5" />
+                  <UiIcon src="/assistant-ui/question.svg" className="size-3.5" />
                 </span>
                 <span className="relative grid size-6.75 place-items-center rounded-full bg-product-pill">
-                  <UiIcon src="/apollo-ui/headset.svg" className="size-3.5" />
+                  <UiIcon src="/assistant-ui/headset.svg" className="size-3.5" />
                   <span className="absolute top-0 left-5 size-1.75 rounded-full border-dot border-product bg-product-online" />
                 </span>
               </div>
@@ -402,16 +402,16 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
             <div className="flex min-w-0 flex-1 flex-col bg-product-bg">
               <header className="flex min-h-12 shrink-0 items-center justify-between overflow-hidden px-4 py-3 text-sm leading-product font-normal tracking-product panel:min-h-15.25 panel:px-7 panel:py-5.25">
                 <div className="flex min-w-0 items-center gap-2.75">
-                  <UiIcon src="/apollo-ui/menu.svg" className="size-4.5" />
+                  <UiIcon src="/assistant-ui/menu.svg" className="size-4.5" />
                   <span className="truncate">Chat Name</span>
                 </div>
                 <div className="flex shrink-0 items-center gap-5.25">
                   <span className="hidden items-center gap-2.75 whitespace-nowrap panel:inline-flex">
-                    <UiIcon src="/apollo-ui/new-chat.svg" className="size-4.5" />
+                    <UiIcon src="/assistant-ui/new-chat.svg" className="size-4.5" />
                     New Chat
                   </span>
-                  <UiIcon src="/apollo-ui/expand.svg" className="size-4.5" />
-                  <UiIcon src="/apollo-ui/close.svg" className="size-4.5" />
+                  <UiIcon src="/assistant-ui/expand.svg" className="size-4.5" />
+                  <UiIcon src="/assistant-ui/close.svg" className="size-4.5" />
                 </div>
               </header>
 
@@ -431,22 +431,22 @@ export function ApolloUI({ autoplay = true }: { autoplay?: boolean } = {}) {
                   </p>
                   <div className="flex h-4.5 w-full items-center justify-between text-product-muted">
                     <div className="flex min-w-0 flex-1 items-center gap-4 overflow-hidden panel:gap-5.25">
-                      <UiIcon src="/apollo-ui/attach.svg" className="size-4.5" />
-                      <UiIcon src="/apollo-ui/microphone.svg" className="size-4.5" />
-                      <UiIcon src="/apollo-ui/document.svg" className="size-4.5" />
+                      <UiIcon src="/assistant-ui/attach.svg" className="size-4.5" />
+                      <UiIcon src="/assistant-ui/microphone.svg" className="size-4.5" />
+                      <UiIcon src="/assistant-ui/document.svg" className="size-4.5" />
                       <span className="grid size-4.5 shrink-0 place-items-center">
-                        <UiIcon src="/apollo-ui/context.svg" className="size-3.5" />
+                        <UiIcon src="/assistant-ui/context.svg" className="size-3.5" />
                       </span>
                       <span className="hidden items-center gap-1.25 whitespace-nowrap panel:inline-flex">
                         Caladan Lofts
-                        <UiIcon src="/apollo-ui/chevron.svg" className="size-3.5" />
+                        <UiIcon src="/assistant-ui/chevron.svg" className="size-3.5" />
                       </span>
                       <span className="hidden items-center gap-1.25 whitespace-nowrap panel:inline-flex">
                         Full Agent
-                        <UiIcon src="/apollo-ui/chevron.svg" className="size-3.5" />
+                        <UiIcon src="/assistant-ui/chevron.svg" className="size-3.5" />
                       </span>
                     </div>
-                    <UiIcon src="/apollo-ui/send.svg" className="size-4.5" />
+                    <UiIcon src="/assistant-ui/send.svg" className="size-4.5" />
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 /**
- * Timing for the Apollo conversation player.
+ * Timing for the assistant conversation player.
  *
  * Kept in its own module because these values are the interaction design —
  * they are read by the component, by the derived dwell-time calculation, and

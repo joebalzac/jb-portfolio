@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../lib/useReducedMotion';
-import { ApolloBlocks } from './ApolloBlocks';
-import { AppIcon, ApolloMark } from './AppIcon';
+import { AssistantBlocks } from './AssistantBlocks';
+import { AppIcon, AssistantMark } from './AppIcon';
 import { Composer } from './Composer';
 import { CopyButton } from './CopyButton';
 import { EXCHANGES, PERSONAS, userMessageText } from './conversations';
@@ -38,7 +38,7 @@ const CHATS = [
 /** Reply used when a free-typed prompt has no scripted answer behind it. */
 function fallbackReply(mode: string): ChatMessage {
   return {
-    role: 'apollo',
+    role: 'assistant',
     blocks: [
       {
         type: 'text',
@@ -69,13 +69,13 @@ function messageText(message: ChatMessage) {
 }
 
 /**
- * The Apollo application surface, interactive.
+ * The assistant application surface, interactive.
  *
  * This is the in-product chrome — a plain app window, no marketing stage
  * behind it. The marketing carousel further down the page is the styled
  * version of the same conversation components.
  */
-export function ApolloApp() {
+export function AssistantApp() {
   const reduceMotion = useReducedMotion();
   const [thread, setThread] = useState<ChatMessage[]>([]);
   const [persona, setPersona] = useState<number | null>(null);
@@ -161,7 +161,7 @@ export function ApolloApp() {
           ? EXCHANGES[activePersona]?.[nextCursor]
           : undefined;
       const reply =
-        scripted && scripted.role === 'apollo' ? scripted : fallbackReply(mode);
+        scripted && scripted.role === 'assistant' ? scripted : fallbackReply(mode);
       const advanceTo = scripted ? nextCursor + 1 : cursor;
 
       if (reduceMotion) {
@@ -210,7 +210,7 @@ export function ApolloApp() {
   const nextScripted = persona !== null ? EXCHANGES[persona]?.[cursor] : undefined;
   const replyAfter = persona !== null ? EXCHANGES[persona]?.[cursor + 1] : undefined;
   const followUp =
-    nextScripted?.role === 'user' && replyAfter?.role === 'apollo'
+    nextScripted?.role === 'user' && replyAfter?.role === 'assistant'
       ? userMessageText(nextScripted)
       : null;
 
@@ -277,7 +277,7 @@ export function ApolloApp() {
   return (
     <section
       data-interactive
-      aria-label="Interactive Apollo application"
+      aria-label="Interactive AI interface"
       className="w-full"
     >
       <div
@@ -294,8 +294,8 @@ export function ApolloApp() {
               onClick={() => setClosed(false)}
               className="flex cursor-pointer items-center gap-2 rounded-full bg-app-ink px-4 py-2.5 text-[15px] text-white transition-transform duration-200 ease-product hover:scale-105 focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none motion-reduce:transition-none"
             >
-              <ApolloMark className="size-4" />
-              Open Apollo
+              <AssistantMark className="size-4" />
+              Open AI interface
             </button>
           </div>
         ) : (
@@ -316,7 +316,7 @@ export function ApolloApp() {
                   <AppIcon name="menu" className="size-[19px]" />
                 </button>
                 <span className="text-[17px] font-semibold tracking-[-0.01em] text-app-ink">
-                  Apollo
+                  AI Interface
                 </span>
                 <button
                   type="button"
@@ -327,7 +327,7 @@ export function ApolloApp() {
                 </button>
               </div>
 
-              <nav aria-label="Apollo" className="flex flex-col gap-0.5 px-2.5 pt-1">
+              <nav aria-label="AI interface" className="flex flex-col gap-0.5 px-2.5 pt-1">
                 {NAV_ITEMS.map((item) => {
                   const active = navItem === item.id;
                   return (
@@ -436,7 +436,7 @@ export function ApolloApp() {
                 <button
                   type="button"
                   onClick={() => setClosed(true)}
-                  aria-label="Close Apollo"
+                  aria-label="Close AI interface"
                   className={headerButton}
                 >
                   <AppIcon name="close" className="size-[19px]" />
@@ -483,10 +483,10 @@ export function ApolloApp() {
                       </button>
 
                       <h3 className="mt-7 text-[17px] font-semibold tracking-[-0.01em] text-app-ink">
-                        Things Apollo can help with
+                        Things AI can help with
                       </h3>
                       <p className="mt-1.5 text-[15px] text-app-muted">
-                        Start with something Apollo can help you get done.
+                        Start with something AI can help you get done.
                       </p>
                       <div className="mt-4 grid gap-3.5 @min-[720px]:grid-cols-2">
                         {PERSONAS.map((p) => (
@@ -517,7 +517,7 @@ export function ApolloApp() {
                           key={`a-${index}`}
                           className="group flex w-full flex-col gap-1.5 motion-safe:animate-message-enter"
                         >
-                          <ApolloBlocks blocks={message.blocks} />
+                          <AssistantBlocks blocks={message.blocks} />
                           <div className="flex transition-opacity duration-200 @min-[720px]/window:opacity-0 @min-[720px]/window:group-focus-within:opacity-100 @min-[720px]/window:group-hover:opacity-100 motion-reduce:opacity-100">
                             <CopyButton text={messageText(message)} />
                           </div>
@@ -589,7 +589,7 @@ export function ApolloApp() {
             {/* Resize handle */}
             <button
               type="button"
-              aria-label="Resize the Apollo window. Use the arrow keys, or drag."
+              aria-label="Resize the AI interface window. Use the arrow keys, or drag."
               onPointerDown={startResize}
               onPointerMove={onResizeMove}
               onPointerUp={endResize}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { sections } from '../data/apollo';
+import { sections } from '../data/assistant';
 import { Button, IconButton, text } from '../ds';
 import { usePresentation } from './presentationContext';
 

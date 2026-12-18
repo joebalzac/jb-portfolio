@@ -1,3 +1,11 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|img/|apollo-ui/|favicon).*)", "destination": "/index.html" }]
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, noimageindex" }
+      ]
+    }
+  ],
+  "rewrites": [{ "source": "/((?!assets/|img/|assistant-ui/|favicon|robots).*)", "destination": "/index.html" }]
 }

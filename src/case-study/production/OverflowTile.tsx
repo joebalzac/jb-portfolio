@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
-import { SuggestionCard } from '../../components/apollo/SuggestionCard';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { SuggestionCard } from '../../components/assistant/SuggestionCard';
 import { cx, text } from '../../ds';
 import { Segmented, UserBubble } from './shared';
 
@@ -120,14 +120,14 @@ function Production({ id }: { id: CaseId }) {
     return (
       <div className="flex flex-col gap-3">
         <UserBubble>Check this export: {LONG_URL}</UserBubble>
-        <ApolloBlocks
+        <AssistantBlocks
           blocks={[{ type: 'text', text: `Here’s where I found it: ${LONG_URL}` }]}
         />
       </div>
     );
   }
-  if (id === 'table') return <ApolloBlocks blocks={[TABLE]} />;
-  return <ApolloBlocks blocks={[{ type: 'actions', items: CHIPS }]} />;
+  if (id === 'table') return <AssistantBlocks blocks={[TABLE]} />;
+  return <AssistantBlocks blocks={[{ type: 'actions', items: CHIPS }]} />;
 }
 
 function Frame({

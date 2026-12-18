@@ -1,5 +1,5 @@
 /**
- * Extracted from the Apollo conversation surface so the interactive demos
+ * Extracted from the assistant conversation surface so the interactive demos
  * reuse the real implementation instead of a lookalike copy.
  */
 

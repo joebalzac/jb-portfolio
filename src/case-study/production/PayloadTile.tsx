@@ -1,7 +1,7 @@
 import { Component, useMemo, useState, type ReactNode } from 'react';
-import { ApolloBlocks } from '../../components/apollo/ApolloBlocks';
-import { parseBlocks } from '../../components/apollo/parseBlocks';
-import type { MessageBlock } from '../../components/apollo/types';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { parseBlocks } from '../../components/assistant/parseBlocks';
+import type { MessageBlock } from '../../components/assistant/types';
 import { Notice, Readout, Segmented, Stage } from './shared';
 
 const stringify = (value: unknown) => JSON.stringify(value, null, 1);
@@ -58,7 +58,7 @@ const PAYLOADS: readonly { value: PayloadId; label: string; body: string }[] = [
 
 /** The renderer on its own terms: it trusts whatever it is handed. */
 function Unguarded({ body }: { body: string }) {
-  return <ApolloBlocks blocks={JSON.parse(body) as MessageBlock[]} />;
+  return <AssistantBlocks blocks={JSON.parse(body) as MessageBlock[]} />;
 }
 
 class Boundary extends Component<
@@ -83,7 +83,7 @@ function Guarded({ body }: { body: string }) {
 
   if (!result.ok) {
     return (
-      <Notice tone="alert" title="Apollo couldn’t read that response.">
+      <Notice tone="alert" title="The AI couldn’t read that response.">
         Nothing was shown from it. Log: {result.reason}.
       </Notice>
     );
@@ -91,7 +91,7 @@ function Guarded({ body }: { body: string }) {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <ApolloBlocks blocks={result.blocks} />
+      <AssistantBlocks blocks={result.blocks} />
       {result.issues.length > 0 ? (
         <Notice title="Part of this answer may be missing.">
           <ul className="m-0 list-none p-0 font-mono text-xs">

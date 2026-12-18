@@ -1,5 +1,5 @@
 /**
- * Extracted from the Apollo conversation surface so the interactive demos
+ * Extracted from the assistant conversation surface so the interactive demos
  * reuse the real implementation instead of a lookalike copy.
  */
 
@@ -17,6 +17,6 @@ export type MessageBlock =
   | { type: "actions"; items: string[] };
 
 export type ChatMessage = {
-  role: "user" | "apollo";
+  role: "user" | "assistant";
   blocks: MessageBlock[];
 };
