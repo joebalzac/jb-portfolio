@@ -36,8 +36,8 @@ export function ActionGlyph({
   if (type === "data") {
     return (
       <svg viewBox="0 0 16 16" width={size} height={size} aria-hidden>
-        <rect x="1.6" y="2.2" width="12.8" height="9.2" rx="1.2" {...common} />
-        <path d="M3.2 5.2 1.8 6.4 3.2 7.6M5.6 8.2 7.8 4.4" {...common} />
+        <rect x="1.6" y="3.4" width="12.8" height="9.2" rx="1.2" {...common} />
+        <path d="M6.4 6.8 5 8 6.4 9.2M8.8 9.9 11 6.1" {...common} />
       </svg>
     );
   }
