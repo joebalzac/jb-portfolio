@@ -163,7 +163,7 @@ function Frame({
           instead of pushing the page down. */}
       <div
         className={cx(
-          'h-64 min-w-0 overflow-hidden rounded-field border bg-product-bg p-3',
+          'h-64 min-w-0 overflow-hidden rounded-field border bg-app-bg p-3',
           broken ? 'border-product-alert/40 border-dashed' : 'border-app-line',
         )}
       >

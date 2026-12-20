@@ -32,6 +32,7 @@
   --color-product-online: #47c47d;
   /* Assistant application chrome — the in-product surface, distinct from the
      marketing stage. Values taken from the shipped app. */
+  --color-app-bg: #ffffff;
   --color-app-ink: #111827;
   --color-app-muted: #6b7280;
   --color-app-faint: #9ca3af;

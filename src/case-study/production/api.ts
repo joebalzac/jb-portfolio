@@ -143,7 +143,8 @@ export async function streamReply({
     await sleep(60 * 60 * 1000, signal);
   }
 
-  await sleep(800, signal);
+  /* Long enough to see both thinking states. */
+  await sleep(2000, signal);
   if (scenario === 'server') throw new ApiError('server', 'HTTP 500');
   if (scenario === 'rate_limit') {
     throw new ApiError('rate_limit', 'HTTP 429', 5000);

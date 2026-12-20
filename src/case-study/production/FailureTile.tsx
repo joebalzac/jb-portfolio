@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button } from '../../ds';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { Composer } from '../../components/assistant/Composer';
 import { useLoop } from '../../lib/useLoop';
@@ -13,7 +12,7 @@ import {
   type ApiErrorKind,
   type Scenario,
 } from './api';
-import { AiRow, Caption, Notice, Segmented, Spark, Stage, UserBubble } from './shared';
+import { AppButton, Caption, Notice, Segmented, Stage, Thinking, UserBubble } from './shared';
 
 const PROMPT = 'Who haven’t I marked shown from today’s tours?';
 const MAX_RETRIES = 2;
@@ -39,12 +38,12 @@ const FAILS_FOR: Record<Scenario, number> = {
 };
 
 const DWELL_MS: Record<Scenario, number> = {
-  dropped: 6000,
-  rate_limit: 10500,
-  server: 9000,
-  offline: 9000,
+  dropped: 7000,
+  rate_limit: 13000,
+  server: 12500,
+  offline: 10500,
   timeout: 7500,
-  ok: 6000,
+  ok: 7000,
 };
 
 const FAILED_COPY: Partial<Record<ApiErrorKind, { title: string; body: string }>> = {
@@ -94,9 +93,7 @@ function WaitNotice({
 }) {
   const seconds = useSecondsUntil(status.until);
   const stop = (
-    <Button size="sm" onClick={onStop}>
-      stop
-    </Button>
+    <AppButton onClick={onStop}>Stop</AppButton>
   );
 
   if (status.kind === 'offline') {
@@ -240,29 +237,27 @@ export function FailureTile({ inView }: { inView: boolean }) {
         }}
       />
 
-      <Stage class="flex min-h-64 flex-col gap-3">
+      <Stage class="flex min-h-72 flex-col gap-3">
         {prompt ? (
           <>
             <UserBubble>{prompt}</UserBubble>
 
             {status.type === 'sending' && !partial ? (
-              <p className="m-0 flex items-center justify-between gap-3 text-sm tracking-product text-product-muted">
-                <span className="flex items-center gap-2.5">
-                  <Spark />
-                  <span className="motion-safe:animate-working-pulse">Planning next moves</span>
-                </span>
-                {status.attempt > 1 ? (
-                  <span className="font-mono text-xs">
-                    try {status.attempt} of {MAX_RETRIES + 1}
-                  </span>
-                ) : null}
-              </p>
+              <div key={status.attempt} className="flex flex-col gap-3">
+                <Thinking />
+                <div className="flex items-center gap-2.5">
+                  <AppButton onClick={restoreToComposer}>Stop</AppButton>
+                  {status.attempt > 1 ? (
+                    <span className="text-product-chip text-app-muted">
+                      Try {status.attempt} of {MAX_RETRIES + 1}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
             ) : null}
 
             {partial ? (
-              <AiRow>
-                <AssistantBlocks blocks={[{ type: 'text', text: partial }]} />
-              </AiRow>
+              <AssistantBlocks blocks={[{ type: 'text', text: partial }]} />
             ) : null}
 
             {status.type === 'waiting' ? (
@@ -275,12 +270,10 @@ export function FailureTile({ inView }: { inView: boolean }) {
                 title={copy?.title ?? 'Something went wrong.'}
                 actions={
                   <>
-                    <Button size="sm" tone="solid" onClick={() => void send()}>
-                      try again
-                    </Button>
-                    <Button size="sm" onClick={restoreToComposer}>
-                      edit question
-                    </Button>
+                    <AppButton primary onClick={() => void send()}>
+                      Try again
+                    </AppButton>
+                    <AppButton onClick={restoreToComposer}>Edit question</AppButton>
                     <span className="ml-auto font-mono text-xs text-muted">
                       ref {status.requestId}
                     </span>

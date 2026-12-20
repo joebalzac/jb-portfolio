@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ThinkingStatus } from '../../components/assistant/ThinkingStatus';
 import { Button, cx } from '../../ds';
 
 /** Button group where choosing an option is the action. */
@@ -41,7 +42,7 @@ export function Stage({
   return (
     <div
       className={cx(
-        'min-w-0 rounded-field border border-app-line bg-product-bg p-3.5',
+        'min-w-0 rounded-field border border-app-line bg-app-bg p-3.5',
         className,
       )}
     >
@@ -53,34 +54,65 @@ export function Stage({
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex w-full justify-end">
-      <p className="m-0 max-w-[86%] rounded-lg bg-product-soft px-3.5 py-2.5 text-sm leading-product tracking-product wrap-anywhere whitespace-pre-wrap text-product">
+      <p className="m-0 max-w-[88%] rounded-xl bg-app-selected px-4 py-3 text-sm wrap-anywhere whitespace-pre-wrap text-app-ink">
         {children}
       </p>
     </div>
   );
 }
 
-/** The assistant's avatar: a four-point spark. */
-export function Spark() {
+/** First acknowledgement. Same shimmer as the product experience in section 01. */
+export function Planning() {
   return (
-    <span
-      aria-hidden
-      className="grid size-6 shrink-0 place-items-center rounded-full bg-app-purple-0 text-product-accent"
-    >
-      <svg viewBox="0 0 12 12" className="size-3" fill="currentColor">
-        <path d="M6 .8C6.500 3.700 7.800 5.200 11 6 7.800 6.800 6.500 8.300 6 11.200 5.500 8.300 4.200 6.800 1 6 4.200 5.200 5.500 3.700 6 .8Z" />
-      </svg>
-    </span>
+    <p className="m-0 py-1 motion-safe:animate-message-enter">
+      <span className="bg-planning bg-clip-text text-sm leading-product tracking-product text-transparent motion-safe:animate-planning-shimmer motion-reduce:bg-none motion-reduce:text-app-muted">
+        Planning next moves
+      </span>
+    </p>
   );
 }
 
-/** An answer from the assistant, with its avatar. */
-export function AiRow({ children }: { children: ReactNode }) {
+/** When planning hands over to working. */
+const WORKING_AFTER_MS = 900;
+
+/** The product's two thinking states: planning, then working with a live clock. */
+export function Thinking({ workingAfterMs = WORKING_AFTER_MS }: { workingAfterMs?: number }) {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const startedAt = Date.now();
+    const timer = window.setInterval(() => setElapsed(Date.now() - startedAt), 100);
+    return () => window.clearInterval(timer);
+  }, []);
+  return elapsed < workingAfterMs ? (
+    <Planning />
+  ) : (
+    <ThinkingStatus elapsedSeconds={elapsed / 1000} />
+  );
+}
+
+/** A button inside the product, as opposed to the controls around a demo. */
+export function AppButton({
+  primary = false,
+  onClick,
+  children,
+}: {
+  primary?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex items-start gap-2.5">
-      <Spark />
-      <div className="min-w-0 flex-1 pt-0.5">{children}</div>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className={cx(
+        'shrink-0 cursor-pointer rounded-control border px-3 py-1 text-product-chip transition-colors focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none',
+        primary
+          ? 'border-app-ink bg-app-ink text-app-bg hover:bg-app-ink/85'
+          : 'border-app-line bg-app-bg text-app-ink hover:border-app-purple-5/50',
+      )}
+    >
+      {children}
+    </button>
   );
 }
 

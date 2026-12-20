@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button } from '../../ds';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { ThinkingStatus } from '../../components/assistant/ThinkingStatus';
 import { useLoop } from '../../lib/useLoop';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { isAbort, waitForReply } from './api';
-import { AiRow, Caption, Notice, Segmented, Spark, Stage, UserBubble } from './shared';
+import { AppButton, Caption, Notice, Planning, Segmented, Stage, UserBubble } from './shared';
 
 type Speed = 'fast' | 'typical' | 'slow' | 'hung';
 
@@ -107,14 +106,11 @@ export function LatencyTile({ inView }: { inView: boolean }) {
         onChange={(next) => void start(next)}
       />
 
-      <Stage class="flex min-h-64 flex-col gap-3">
+      <Stage class="flex min-h-80 flex-col gap-3">
         <UserBubble>How did renewals do this quarter?</UserBubble>
 
         {running && step === 1 ? (
-          <p className="m-0 flex items-center gap-2.5 text-sm tracking-product text-product-muted">
-            <Spark />
-            <span className="motion-safe:animate-working-pulse">Planning next moves</span>
-          </p>
+          <Planning />
         ) : null}
 
         {running && step >= 2 ? (
@@ -123,12 +119,10 @@ export function LatencyTile({ inView }: { inView: boolean }) {
               title="Still nothing after 10 seconds."
               actions={
                 <>
-                  <Button size="sm" tone="solid" onClick={() => setKeepWaiting(true)}>
-                    keep waiting
-                  </Button>
-                  <Button size="sm" onClick={stop}>
-                    stop
-                  </Button>
+                  <AppButton primary onClick={() => setKeepWaiting(true)}>
+                    Keep waiting
+                  </AppButton>
+                  <AppButton onClick={stop}>Stop</AppButton>
                 </>
               }
             >
@@ -151,21 +145,19 @@ export function LatencyTile({ inView }: { inView: boolean }) {
 
         {run.status === 'done' ? (
           <div className="motion-safe:animate-message-enter">
-            <AiRow>
-              <AssistantBlocks blocks={[{ type: 'text', text: run.text }]} />
-            </AiRow>
+            <AssistantBlocks blocks={[{ type: 'text', text: run.text }]} />
           </div>
         ) : null}
 
         {run.status === 'stopped' ? (
-          <Notice title="Stopped.">The request was really cancelled, not just hidden.</Notice>
+          <p role="status" className="m-0 text-product-chip text-app-muted motion-safe:animate-chip-in">
+            Stopped before replying.
+          </p>
         ) : null}
 
         {running && step >= 1 && !(step === 4 && !keepWaiting) ? (
-          <div className="mt-auto flex justify-end">
-            <Button size="sm" onClick={stop}>
-              stop
-            </Button>
+          <div className="flex">
+            <AppButton onClick={stop}>Stop</AppButton>
           </div>
         ) : null}
       </Stage>

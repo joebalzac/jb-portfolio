@@ -2,7 +2,7 @@ import { Component, useMemo, useState, type ReactNode } from 'react';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { parseBlocks } from '../../components/assistant/parseBlocks';
 import type { MessageBlock } from '../../components/assistant/types';
-import { AiRow, Notice, Readout, Segmented, Stage } from './shared';
+import { Notice, Readout, Segmented, Stage } from './shared';
 
 /** One part of the answer per line, so the broken one is easy to spot. */
 const stringify = (parts: unknown[]) =>
@@ -94,9 +94,7 @@ function Guarded({ body }: { body: string }) {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <AiRow>
-        <AssistantBlocks blocks={result.blocks} />
-      </AiRow>
+      <AssistantBlocks blocks={result.blocks} />
       {result.issues.length > 0 ? (
         <Notice title="Part of this answer may be missing.">
           <ul className="m-0 list-none p-0 font-mono text-xs">

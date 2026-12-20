@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { isAbort, listProspects, type ProspectPage } from './api';
-import { AiRow, Caption, Notice } from './shared';
+import { AppButton, Caption, Notice } from './shared';
 
 const PAGE_SIZE = 8;
 const DEBOUNCE_MS = 250;
@@ -116,22 +116,20 @@ export function PaginationTile() {
             tone="alert"
             title="Couldn’t load the prospects."
             actions={
-              <Button size="sm" tone="solid" onClick={() => setAttempt((n) => n + 1)}>
-                try again
-              </Button>
+              <AppButton primary onClick={() => setAttempt((n) => n + 1)}>
+                Try again
+              </AppButton>
             }
           />
         ) : null}
 
         {data !== null ? (
           <div className="flex flex-col gap-2.5">
-            <AiRow>
               <p className="m-0 text-sm tracking-product text-product">
               {empty
                 ? `No prospects match “${query}”.`
                 : `${format(data.total)} prospects haven’t heard back in 30 days.`}
               </p>
-            </AiRow>
 
             {failed ? (
               <Notice
@@ -143,22 +141,17 @@ export function PaginationTile() {
                 }
                 actions={
                   <>
-                    <Button
-                      size="sm"
-                      tone="solid"
-                      onClick={() => setAttempt((n) => n + 1)}
-                    >
-                      try again
-                    </Button>
-                    <Button
-                      size="sm"
+                    <AppButton primary onClick={() => setAttempt((n) => n + 1)}>
+                Try again
+              </AppButton>
+                    <AppButton
                       onClick={() => {
                         setPage(data.page);
                         setFailed(false);
                       }}
                     >
-                      stay here
-                    </Button>
+                      Stay here
+                    </AppButton>
                   </>
                 }
               />
@@ -167,9 +160,7 @@ export function PaginationTile() {
             {empty ? (
               <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-product-line">
                 <Caption>Try a different name or property.</Caption>
-                <Button size="sm" onClick={() => setInput('')}>
-                  clear search
-                </Button>
+                <AppButton onClick={() => setInput('')}>Clear search</AppButton>
               </div>
             ) : (
               /* The old rows stay put while the next page loads, so the table

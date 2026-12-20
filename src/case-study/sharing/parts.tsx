@@ -10,7 +10,7 @@ export function DemoStage({ class: className, children }: { class?: string; chil
   );
 }
 
-export const CARD = 'min-w-0 rounded-field border border-app-line bg-product-bg';
+export const CARD = 'min-w-0 rounded-field border border-app-line bg-app-bg';
 
 export function HookPill({ children = 'useTours()' }: { children?: ReactNode }) {
   return (

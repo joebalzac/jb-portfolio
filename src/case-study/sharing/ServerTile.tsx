@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { Button, cx } from '../../ds';
-import { Spark, UserBubble } from '../production/shared';
+import { AppButton, Planning, UserBubble } from '../production/shared';
 import { useFlash } from './flash';
 import { Avatar, Bone, CARD, DoneMark, HookPill, DemoStage } from './parts';
 import { mutate, QueryClient, useQuery } from './query';
@@ -99,9 +100,9 @@ function TourList({
                 {tour.shown ? (
                   <DoneMark pending={saving.includes(tour.id)} />
                 ) : (
-                  <Button size="sm" onClick={() => void markShown(tour)}>
-                    {failed === tour.id ? 'try again' : 'mark done'}
-                  </Button>
+                  <AppButton onClick={() => void markShown(tour)}>
+                    {failed === tour.id ? 'Try again' : 'Mark done'}
+                  </AppButton>
                 )}
               </li>
             ))}
@@ -161,12 +162,11 @@ function AiAnswer({ shared }: { shared: Shared }) {
     <div ref={ref} className={cx(CARD, 'flex flex-1 flex-col gap-3 p-4')}>
       <span className="font-mono text-xs text-muted">AI chat</span>
       <UserBubble>What’s left today?</UserBubble>
-      <div className="flex min-h-12 items-start gap-2.5">
-        <Spark />
+      <div className="min-h-12">
         {data ? (
-          <p className="m-0 pt-0.5 text-sm leading-relaxed text-product">{answer(data)}</p>
+          <AssistantBlocks blocks={[{ type: 'text', text: answer(data) }]} />
         ) : (
-          <Bone class="mt-1 h-4 w-3/4" />
+          <Planning />
         )}
       </div>
     </div>

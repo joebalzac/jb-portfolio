@@ -8,8 +8,10 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { AppIcon } from '../../components/assistant/AppIcon';
 import { Button, cx } from '../../ds';
-import { Readout, Segmented, Spark, UserBubble } from '../production/shared';
+import { Readout, Segmented, Thinking, UserBubble } from '../production/shared';
 import { CARD, DemoStage } from './parts';
 import { createStore, useStore, type Store } from './store';
 import { useRenderFlash } from './useRenderFlash';
@@ -22,6 +24,9 @@ const PROPERTIES = ['Caladan Lofts', 'Harbor Row'];
 const REPLY =
   'Three tours are left today. Annabel is next at 9:30, then Priya at 11:00 and Tomás at 1:45.'.split(' ');
 const WORD_MS = 110;
+const THINK_MS = 2200;
+/** Stands in for the reply until the first word arrives. */
+const THINKING = '…';
 const EMPTY_LOG: Log = { ran: false, updates: 0, parts: [] };
 
 type Part = {
@@ -38,12 +43,19 @@ const PARTS: readonly Part[] = [
     className: 'row-span-3',
     view: (unread) => (
       <span className="flex flex-col gap-2">
-        <span className="flex items-center justify-between gap-1 text-xs text-product">
-          Chats
-          <span className="rounded-control bg-app-purple-0 px-1.5 font-mono text-product-accent">{unread}</span>
+        <span className="flex items-center gap-1.5 rounded-field bg-app-selected px-2 py-1.5 text-xs font-medium text-app-ink">
+          <AppIcon name="new-chat" className="size-3.5 shrink-0" />
+          <span className="truncate">New chat</span>
         </span>
-        {['w-full', 'w-4/5', 'w-3/5'].map((width) => (
-          <span key={width} aria-hidden className={cx('h-1.5 rounded-sm bg-line', width)} />
+        <span className="mt-1 flex items-center justify-between gap-1 text-xs text-app-muted">
+          Chats
+          <span className="text-product-accent tabular-nums">{unread}</span>
+        </span>
+        {['Move-outs', 'Renewals', 'Follow-ups'].map((chat) => (
+          <span key={chat} className="flex items-center gap-1.5 text-xs text-app-ink">
+            <span aria-hidden className="size-1 shrink-0 rounded-full bg-product-accent" />
+            <span className="truncate">{chat}</span>
+          </span>
         ))}
       </span>
     ),
@@ -52,29 +64,30 @@ const PARTS: readonly Part[] = [
     label: 'Header',
     field: 'property',
     className: '',
-    view: (property) => <span className="truncate text-sm font-medium text-product">{property}</span>,
+    view: (property) => <span className="truncate text-sm font-medium text-app-ink">{property}</span>,
   },
   {
     label: 'Chat',
     field: 'reply',
-    className: 'min-h-56 sm:min-h-44',
+    className: 'min-h-76 sm:min-h-72',
     view: (reply) => (
-      <span className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
         <UserBubble>What’s left today?</UserBubble>
         {reply ? (
-          <span className="flex items-start gap-2">
-            <Spark />
-            <span className="pt-0.5 text-sm leading-relaxed text-product">{reply}</span>
-          </span>
+          reply === THINKING ? (
+            <Thinking />
+          ) : (
+            <AssistantBlocks blocks={[{ type: 'text', text: reply }]} />
+          )
         ) : null}
-      </span>
+      </div>
     ),
   },
   {
     label: 'Message box',
     field: 'property',
     className: '',
-    view: (property) => <span className="truncate text-sm text-muted">Ask about {property}</span>,
+    view: (property) => <span className="truncate text-sm text-app-faint">Ask about {property}</span>,
   },
 ];
 
@@ -165,16 +178,18 @@ export function AppTile() {
 
   const stream = () => {
     stop();
-    store.set({ reply: '' });
+    store.set({ reply: THINKING });
     setRun((count) => count + 1);
     setStreaming(true);
     let shown = 0;
-    timer.current = window.setInterval(() => {
-      if (shown === 0) log.set({ ...EMPTY_LOG, ran: true });
-      shown += 1;
-      store.set({ reply: REPLY.slice(0, shown).join(' ') });
-      if (shown === REPLY.length) stop();
-    }, WORD_MS);
+    timer.current = window.setTimeout(() => {
+      log.set({ ...EMPTY_LOG, ran: true });
+      timer.current = window.setInterval(() => {
+        shown += 1;
+        store.set({ reply: REPLY.slice(0, shown).join(' ') });
+        if (shown === REPLY.length) stop();
+      }, WORD_MS);
+    }, THINK_MS);
   };
 
   const parts = (

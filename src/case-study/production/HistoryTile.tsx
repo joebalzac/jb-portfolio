@@ -9,7 +9,7 @@ import {
   isAbort,
   type HistoryMessage,
 } from './api';
-import { AiRow, Caption, Readout, UserBubble } from './shared';
+import { AppButton, Caption, Readout, UserBubble } from './shared';
 
 const PAGE_SIZE = 12;
 /** How near the bottom still counts as following along. */
@@ -153,7 +153,7 @@ export function HistoryTile() {
           tabIndex={0}
           /* Chaining would scroll the page when the thread hits its top edge,
              right as the next page of history is arriving. */
-          className="flex h-96 flex-col gap-3 overflow-y-auto overscroll-contain rounded-field border border-app-line bg-product-bg p-3.5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          className="flex h-96 flex-col gap-3 overflow-y-auto overscroll-contain rounded-field border border-app-line bg-app-bg p-3.5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           style={{ overflowAnchor: 'none' }}
         >
           {/* Fixed height, so swapping its contents cannot shift the thread. */}
@@ -172,9 +172,7 @@ export function HistoryTile() {
                 <span role="alert" className="text-xs text-product-alert">
                   Couldn’t load earlier messages.
                 </span>
-                <Button size="sm" onClick={() => void loadOlder()}>
-                  retry
-                </Button>
+                <AppButton onClick={() => void loadOlder()}>Try again</AppButton>
               </>
             ) : null}
           </div>
@@ -191,9 +189,7 @@ export function HistoryTile() {
               {message.role === 'user' ? (
                 <UserBubble>{userMessageText(message)}</UserBubble>
               ) : (
-                <AiRow>
-                  <AssistantBlocks blocks={message.blocks} />
-                </AiRow>
+                <AssistantBlocks blocks={message.blocks} />
               )}
             </div>
           ))}
