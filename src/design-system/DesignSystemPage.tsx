@@ -14,7 +14,7 @@ import { CodeExcerpt } from '../ds/CodeExcerpt';
 import { isPlainClick } from '../lib/useRoute';
 import { COLOR_TOKENS, TYPE_TOKENS } from './tokens';
 
-const TONES: ButtonTone[] = ['ghost', 'solid', 'active', 'quiet'];
+const TONES: ButtonTone[] = ['ghost', 'solid', 'product', 'active', 'quiet'];
 const SIZES: ButtonSize[] = ['sm', 'md', 'lg'];
 
 function Section({
@@ -392,7 +392,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
             <Surface tone="sunken" pad="lg">
               <Text variant="eyebrow">visual change detection</Text>
               <Text variant="detail" class="mt-4">
-                49 variants, each snapshotted as its rendered class string. For
+                52 variants, each snapshotted as its rendered class string. For
                 a token-driven system that is most of what pixel regression
                 buys: if the classes did not change, the render cannot have.
                 Honest limit — it would not catch a token value changing

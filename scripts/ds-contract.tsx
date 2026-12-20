@@ -110,7 +110,7 @@ const SNAPSHOT = join(ROOT, 'scripts', 'ds-snapshot.json');
 
 function everyVariant() {
   const out: Record<string, string> = {};
-  for (const tone of ['ghost', 'solid', 'active', 'quiet'] as const)
+  for (const tone of ['ghost', 'solid', 'product', 'active', 'quiet'] as const)
     for (const size of ['sm', 'md', 'lg'] as const)
       out[`button/${tone}/${size}`] = button({ tone, size });
   for (const tone of ['quiet', 'outlined', 'active'] as const)

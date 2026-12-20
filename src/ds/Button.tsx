@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { button } from './recipes';
 
-export type ButtonTone = 'ghost' | 'solid' | 'active' | 'quiet';
+export type ButtonTone = 'ghost' | 'solid' | 'product' | 'active' | 'quiet';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 type Shared = {

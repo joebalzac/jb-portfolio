@@ -25,6 +25,8 @@ export const button = cv({
       ghost: 'border border-line text-muted hover:border-faint hover:text-ink',
       /** The one action a section wants you to take. */
       solid: 'bg-ink text-bg hover:bg-ink/85',
+      /** Something new in the product itself, such as an unread message. */
+      product: 'bg-product-accent text-bg hover:bg-product-accent/85',
       /** Selected state for a group of ghosts. */
       active: 'border border-ink bg-ink text-bg',
       /** No chrome until you touch it. */

@@ -65,7 +65,7 @@ export function Spark() {
   return (
     <span
       aria-hidden
-      className="grid size-6 shrink-0 place-items-center rounded-full bg-product-accent text-bg"
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-app-purple-0 text-product-accent"
     >
       <svg viewBox="0 0 12 12" className="size-3" fill="currentColor">
         <path d="M6 .8C6.500 3.700 7.800 5.200 11 6 7.800 6.800 6.500 8.300 6 11.200 5.500 8.300 4.200 6.800 1 6 4.200 5.200 5.500 3.700 6 .8Z" />

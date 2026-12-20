@@ -201,7 +201,7 @@ export function HistoryTile() {
 
         {unread > 0 ? (
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
-            <Button size="sm" tone="solid" onClick={jumpToLatest}>
+            <Button size="sm" tone="product" onClick={jumpToLatest}>
               {unread} new {unread === 1 ? 'message' : 'messages'} ↓
             </Button>
           </div>

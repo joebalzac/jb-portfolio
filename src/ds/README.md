@@ -69,7 +69,7 @@ the component is wrong, not that the convention is.
 
 The system ships inside the app, so there is no package version. The snapshot
 is the contract instead: `scripts/ds-snapshot.json` holds the rendered class
-string of all 49 variants, and any change to it must be intentional and
+string of all 52 variants, and any change to it must be intentional and
 explained.
 
 If this were extracted to a package, the same snapshot becomes the semver
