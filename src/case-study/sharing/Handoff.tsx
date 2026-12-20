@@ -13,7 +13,7 @@ const COLUMNS: readonly { owner: string; title: ReactNode; detail: string }[] = 
     detail: 'One hook gives every screen the same tours. A new screen just uses it too.',
   },
   {
-    owner: 'me',
+    owner: 'design',
     title: 'Shows it clearly',
     detail: 'Designs what people see while it’s loading, saving, saved or failed.',
   },

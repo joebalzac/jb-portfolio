@@ -192,12 +192,12 @@ export function Sharing() {
     <CaseSection id="sharing" number="04" title="Sharing data">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          Engineering keeps the data in sync. I design what people see.
+          Engineering keeps the data in sync. We design what people see.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          We meet at one shared hook. Screens ask it for data and never need to
+          Both teams meet at one shared hook. Screens ask it for data and never need to
           know where that data comes from. Engineering can change how syncing
-          works without touching the design, and I can change the design without
+          works without touching the design, and we can change the design without
           touching the syncing.
         </p>
       </Reveal>
