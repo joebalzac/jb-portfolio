@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../ds';
 
-/** The lilac surface every sharing demo plays out on. */
-export function LilacStage({ class: className, children }: { class?: string; children: ReactNode }) {
+/** Groups a demo's cards. Plain, like the tiles in the sections above. */
+export function DemoStage({ class: className, children }: { class?: string; children: ReactNode }) {
   return (
-    <div className={cx('min-w-0 rounded-surface bg-app-purple-0 p-3 sm:p-4', className)}>
+    <div className={cx('min-w-0', className)}>
       {children}
     </div>
   );
 }
 
-export const CARD = 'min-w-0 rounded-field bg-bg shadow-raised';
+export const CARD = 'min-w-0 rounded-field border border-app-line bg-product-bg';
 
 export function HookPill({ children = 'useTours()' }: { children?: ReactNode }) {
   return (

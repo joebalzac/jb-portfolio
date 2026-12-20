@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { Button, cx } from '../../ds';
 import { Readout, Segmented, UserBubble } from '../production/shared';
-import { CARD, LilacStage, Spark } from './parts';
+import { CARD, DemoStage, Spark } from './parts';
 import { createStore, useStore, type Store } from './store';
 import { useRenderFlash } from './useRenderFlash';
 
@@ -210,9 +210,9 @@ export function AppTile() {
       </div>
 
       {/* Remounted on switch and on each run, so counts start from zero. */}
-      <LilacStage key={`${via}-${run}`} class="flex-1">
+      <DemoStage key={`${via}-${run}`} class="flex-1">
         {via === 'context' ? <ContextProvider store={store}>{parts}</ContextProvider> : parts}
-      </LilacStage>
+      </DemoStage>
 
       <div role="group" aria-label="Change app state" className="flex flex-wrap gap-1.5">
         <Button size="sm" tone="solid" disabled={streaming} onClick={stream}>

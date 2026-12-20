@@ -25,7 +25,7 @@ export function Handoff() {
     <Surface pad="none" class="overflow-hidden">
       <ol className="m-0 grid list-none divide-y divide-line p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
         {COLUMNS.map((column, index) => (
-          <li key={column.owner} className={index === 1 ? 'bg-app-purple-0 p-5' : 'p-5'}>
+          <li key={column.owner} className={index === 1 ? 'bg-card p-5' : 'p-5'}>
             <span className="font-mono text-xs text-muted">{column.owner}</span>
             <Text variant="title" as="h4" class="mt-3">
               {column.title}

@@ -191,7 +191,7 @@ export function Sharing() {
   return (
     <CaseSection id="sharing" number="04" title="Sharing data">
       <Reveal>
-        <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
+        <h3 className="max-w-2xl text-balance text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
           Engineering keeps the data in sync. We design what people see.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">

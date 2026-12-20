@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from 'react';
 import { cx } from '../../ds';
 import { Readout, Segmented } from '../production/shared';
 import { useFlash } from './flash';
-import { Avatar, Bone, CARD, DoneMark, HookPill, LilacStage } from './parts';
+import { Avatar, Bone, CARD, DoneMark, HookPill, DemoStage } from './parts';
 import { QueryClient, useQuery } from './query';
 import { createTourServer, type Tour } from './server';
 
@@ -111,7 +111,7 @@ export function SwapTile() {
 
   return (
     <div className="flex flex-1 flex-col gap-3">
-      <LilacStage class="flex flex-1 flex-col justify-center">
+      <DemoStage class="flex flex-1 flex-col justify-center">
         <div className={cx(CARD, 'flex flex-wrap items-center justify-between gap-2 px-3 py-2.5')}>
           <Readout>engineering</Readout>
           <Segmented
@@ -158,7 +158,7 @@ export function SwapTile() {
             {design === 'list' ? <ListDesign /> : <CardsDesign />}
           </DataContext.Provider>
         </div>
-      </LilacStage>
+      </DemoStage>
 
       <p role="status" className="m-0 min-h-10 text-sm leading-relaxed text-muted">
         {status}

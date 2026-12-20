@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
 import { UserBubble } from '../production/shared';
 import { useFlash } from './flash';
-import { Avatar, Bone, CARD, DoneMark, HookPill, LilacStage, Spark } from './parts';
+import { Avatar, Bone, CARD, DoneMark, HookPill, DemoStage, Spark } from './parts';
 import { mutate, QueryClient, useQuery } from './query';
 import { createTourServer, openTours, type Tour } from './server';
 
@@ -195,7 +195,7 @@ export function ServerTile() {
 
   return (
     <div className="flex flex-col gap-3">
-      <LilacStage>
+      <DemoStage>
         <p className="m-0 mb-3 flex flex-wrap items-center justify-center gap-2 text-sm text-product">
           <HookPill /> feeds all three
         </p>
@@ -206,7 +206,7 @@ export function ServerTile() {
             <AiAnswer shared={shared} />
           </div>
         </div>
-      </LilacStage>
+      </DemoStage>
 
       <div role="group" aria-label="Server controls" className="flex flex-wrap gap-1.5">
         <Button
