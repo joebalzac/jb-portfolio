@@ -7,6 +7,7 @@ import { useDemoReset } from './presentationContext';
 import { Button, ButtonLink, Chip, Text, text } from '../ds';
 import { CaseSection, Eyebrow, Reveal, SHELL } from './primitives';
 import { ProductionGallery } from './production/ProductionGallery';
+import { Handoff } from './sharing/Handoff';
 import { SharingGallery } from './sharing/SharingGallery';
 
 /* ------------------------------------------------------------------ hero */
@@ -191,16 +192,21 @@ export function Sharing() {
     <CaseSection id="sharing" number="04" title="Sharing data">
       <Reveal>
         <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          Change it once. It updates everywhere.
+          Engineering keeps the data in sync. I design what people see.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Some information only matters in one place, like a message you’re
-          still writing. Some shows up all over the app, like a tour count in
-          the menu and on the dashboard. These demos show how I handle both.
+          We meet at one shared hook. Screens ask it for data and never need to
+          know where that data comes from. Engineering can change how syncing
+          works without touching the design, and I can change the design without
+          touching the syncing.
         </p>
       </Reveal>
 
       <Reveal delay={60} className="mt-12">
+        <Handoff />
+      </Reveal>
+
+      <Reveal delay={60} className="mt-4">
         <SharingGallery />
       </Reveal>
     </CaseSection>
