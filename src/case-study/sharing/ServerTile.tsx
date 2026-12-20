@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
+import { UserBubble } from '../production/shared';
+import { useFlash } from './flash';
+import { Avatar, Bone, CARD, DoneMark, HookPill, LilacStage, Spark } from './parts';
 import { mutate, QueryClient, useQuery } from './query';
-import { createTourServer, type Tour } from './server';
+import { createTourServer, openTours, type Tour } from './server';
 
 const KEY = 'tours/today';
 const STALE_MS = 30_000;
@@ -16,10 +19,12 @@ function useTours({ client, server }: Shared) {
   });
 }
 
+const fingerprint = (tours: Tour[]) => tours.map((tour) => Number(tour.shown)).join('');
+
 function Refreshing({ on }: { on: boolean }) {
   return on ? (
     <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
-      <span className="size-1.5 rounded-full bg-accent motion-safe:animate-working-pulse" />
+      <span className="size-1.5 rounded-full bg-product-accent motion-safe:animate-working-pulse" />
       refreshing
     </span>
   ) : null;
@@ -60,102 +65,110 @@ function TourList({
     }
   };
 
+  const ref = useFlash<HTMLDivElement>(data && fingerprint(data));
+
   return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-field border border-app-line bg-product-bg p-3">
+    <div ref={ref} className={cx(CARD, 'p-4')}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-medium text-product">Today’s tours</span>
         <Refreshing on={fetching && data !== undefined} />
       </div>
-      {data === undefined ? (
-        <div aria-hidden className="flex flex-col gap-2">
-          {[0, 1, 2, 3, 4].map((row) => (
-            <span key={row} className="h-8 rounded-sm bg-product-soft motion-safe:animate-working-pulse" />
-          ))}
-        </div>
-      ) : (
-        <ul className="m-0 flex list-none flex-col p-0">
-          {data.map((tour) => {
-            const isSaving = saving.includes(tour.id);
-            return (
+      <ul className="m-0 mt-2 flex list-none flex-col p-0">
+        {data === undefined
+          ? [0, 1, 2, 3, 4].map((row) => (
+              <li key={row} className="flex h-12 items-center border-t border-line first:border-t-0">
+                <Bone class="h-6 w-full" />
+              </li>
+            ))
+          : data.map((tour) => (
               <li
                 key={tour.id}
-                className="flex min-h-10 items-center gap-3 border-t border-product-line py-1.5 first:border-t-0"
+                className="flex min-h-12 items-center gap-3 border-t border-line first:border-t-0"
               >
-                <span className="w-11 shrink-0 font-mono text-xs text-muted tabular-nums">{tour.time}</span>
+                <Avatar name={tour.name} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm text-product">{tour.name}</span>
-                  {failed === tour.id ? (
+                  {failed === tour.id && !tour.shown ? (
                     <span role="alert" className="block text-xs text-product-alert">
                       Didn’t save. Try again.
                     </span>
-                  ) : null}
+                  ) : (
+                    <span className="block font-mono text-xs text-muted tabular-nums">{tour.time}</span>
+                  )}
                 </span>
                 {tour.shown ? (
-                  <span className={cx('shrink-0 font-mono text-xs', isSaving ? 'text-muted' : 'text-product-label')}>
-                    {isSaving ? 'saving…' : 'done ✓'}
-                  </span>
+                  <DoneMark pending={saving.includes(tour.id)} />
                 ) : (
                   <Button size="sm" onClick={() => void markShown(tour)}>
                     {failed === tour.id ? 'try again' : 'mark done'}
                   </Button>
                 )}
               </li>
-            );
-          })}
-        </ul>
-      )}
+            ))}
+      </ul>
     </div>
   );
 }
 
-function Ago({ at }: { at: number }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  if (!at) return null;
-  const seconds = Math.max(0, Math.round((now - at) / 1000));
-  return <>updated {seconds < 2 ? 'just now' : `${seconds}s ago`}</>;
-}
-
-function SummaryCard({ shared, title }: { shared: Shared; title: string }) {
-  const { data, fetching, updatedAt } = useTours(shared);
-  const open = data?.filter((tour) => !tour.shown).length;
-
-  return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-field border border-app-line bg-product-bg p-3 motion-safe:animate-chip-in">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs text-muted">{title}</span>
-        <Refreshing on={fetching && data !== undefined} />
-      </div>
-      {data === undefined ? (
-        <span className="h-5 w-3/4 rounded-sm bg-product-soft motion-safe:animate-working-pulse" />
-      ) : (
-        <span className="text-sm tracking-product text-product">
-          {open === 0 ? 'Every tour is done.' : `${open} of ${data.length} tours still to do.`}
-        </span>
-      )}
-      <span className="font-mono text-xs text-faint">
-        <Ago at={updatedAt} />
-      </span>
-    </div>
-  );
-}
-
-function NavBadge({ shared }: { shared: Shared }) {
+function Dashboard({ shared }: { shared: Shared }) {
   const { data } = useTours(shared);
-  const open = data?.filter((tour) => !tour.shown).length;
+  const ref = useFlash<HTMLDivElement>(data && fingerprint(data));
+  const total = data?.length ?? 0;
+  const done = data ? total - openTours(data).length : 0;
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-field border border-app-line bg-product-bg px-3 py-2.5">
-      <span className="font-mono text-xs text-muted">Menu</span>
-      <span className="flex items-center gap-2 text-sm text-product">
-        Tours
-        <span className="grid min-w-6 place-items-center rounded-control bg-product px-1.5 font-mono text-xs text-product-bg tabular-nums">
-          {open ?? '·'}
-        </span>
-      </span>
+    <div ref={ref} className={cx(CARD, 'flex items-center gap-4 p-4')}>
+      <svg aria-hidden viewBox="0 0 48 48" className="size-16 shrink-0 -rotate-90" fill="none" strokeWidth="5">
+        <circle cx="24" cy="24" r="20" className="stroke-app-purple-0" />
+        <circle
+          cx="24"
+          cy="24"
+          r="20"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset={total ? 100 - (done / total) * 100 : 100}
+          className="stroke-product-accent transition-[stroke-dashoffset] duration-700 ease-product motion-reduce:transition-none"
+        />
+      </svg>
+      <div className="min-w-0">
+        <span className="font-mono text-xs text-muted">dashboard</span>
+        {data ? (
+          <p className="m-0 mt-1 text-xl font-medium tracking-tight text-product tabular-nums">
+            {done} of {total} done
+          </p>
+        ) : (
+          <Bone class="mt-2 h-5 w-28" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function answer(tours: Tour[]) {
+  const open = openTours(tours);
+  if (open.length === 0) return 'Nothing. Every tour is done.';
+  const next = `${open[0].name} at ${open[0].time}`;
+  return open.length === 1
+    ? `One tour left: ${next}.`
+    : `${open.length} tours. Next is ${next}.`;
+}
+
+function AiAnswer({ shared }: { shared: Shared }) {
+  const { data } = useTours(shared);
+  const ref = useFlash<HTMLDivElement>(data && fingerprint(data));
+
+  return (
+    <div ref={ref} className={cx(CARD, 'flex flex-1 flex-col gap-3 p-4')}>
+      <span className="font-mono text-xs text-muted">AI chat</span>
+      <UserBubble>What’s left today?</UserBubble>
+      <div className="flex min-h-12 items-start gap-2.5">
+        <Spark />
+        {data ? (
+          <p className="m-0 pt-0.5 text-sm leading-relaxed text-product">{answer(data)}</p>
+        ) : (
+          <Bone class="mt-1 h-4 w-3/4" />
+        )}
+      </div>
     </div>
   );
 }
@@ -182,13 +195,18 @@ export function ServerTile() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <TourList shared={shared} takeFailure={takeFailure} onStatus={setStatus} />
-        <div className="flex min-w-0 flex-col gap-3">
-          <SummaryCard shared={shared} title="Dashboard" />
-          <NavBadge shared={shared} />
+      <LilacStage>
+        <p className="m-0 mb-3 flex flex-wrap items-center justify-center gap-2 text-sm text-product">
+          <HookPill /> feeds all three
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          <TourList shared={shared} takeFailure={takeFailure} onStatus={setStatus} />
+          <div className="flex min-w-0 flex-col gap-3">
+            <Dashboard shared={shared} />
+            <AiAnswer shared={shared} />
+          </div>
         </div>
-      </div>
+      </LilacStage>
 
       <div role="group" aria-label="Server controls" className="flex flex-wrap gap-1.5">
         <Button

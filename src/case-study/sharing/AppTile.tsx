@@ -2,34 +2,81 @@ import {
   createContext,
   memo,
   useContext,
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
-  type RefObject,
 } from 'react';
-import { Button } from '../../ds';
-import { AGENT_MODES, SCOPES } from '../../components/assistant/options';
-import { Readout, Segmented } from '../production/shared';
+import { Button, cx } from '../../ds';
+import { Readout, Segmented, UserBubble } from '../production/shared';
+import { CARD, LilacStage, Spark } from './parts';
 import { createStore, useStore, type Store } from './store';
 import { useRenderFlash } from './useRenderFlash';
 
-type AppState = { scope: string; mode: string; unread: number };
-type Field = keyof AppState;
-type RenderLog = { action: string; rendered: string[] };
+type AppState = { property: string; unread: string; reply: string };
+type Log = { ran: boolean; updates: number; parts: string[] };
+type Via = 'context' | 'store';
 
-const ISLANDS: readonly {
-  id: string;
+const PROPERTIES = ['Caladan Lofts', 'Harbor Row'];
+const REPLY =
+  'Three tours are left today. Annabel is next at 9:30, then Priya at 11:00 and Tomás at 1:45.'.split(' ');
+const WORD_MS = 110;
+const EMPTY_LOG: Log = { ran: false, updates: 0, parts: [] };
+
+type Part = {
   label: string;
-  field: Field;
-  format: (state: AppState) => string;
-}[] = [
-  { id: 'sidebar', label: 'Sidebar', field: 'unread', format: (s) => `${s.unread} unread` },
-  { id: 'header', label: 'Header', field: 'scope', format: (s) => s.scope },
-  { id: 'thread', label: 'Chat title', field: 'scope', format: (s) => `Chat · ${s.scope}` },
-  { id: 'composer', label: 'Message box', field: 'mode', format: (s) => s.mode },
-];
+  field: keyof AppState;
+  className: string;
+  view: (value: string) => ReactNode;
+};
 
-type Island = (typeof ISLANDS)[number];
+const PARTS: readonly Part[] = [
+  {
+    label: 'Sidebar',
+    field: 'unread',
+    className: 'row-span-3',
+    view: (unread) => (
+      <span className="flex flex-col gap-2">
+        <span className="flex items-center justify-between gap-1 text-xs text-product">
+          Chats
+          <span className="rounded-control bg-app-purple-0 px-1.5 font-mono text-product-accent">{unread}</span>
+        </span>
+        {['w-full', 'w-4/5', 'w-3/5'].map((width) => (
+          <span key={width} aria-hidden className={cx('h-1.5 rounded-sm bg-line', width)} />
+        ))}
+      </span>
+    ),
+  },
+  {
+    label: 'Header',
+    field: 'property',
+    className: '',
+    view: (property) => <span className="truncate text-sm font-medium text-product">{property}</span>,
+  },
+  {
+    label: 'Chat',
+    field: 'reply',
+    className: 'min-h-56 sm:min-h-44',
+    view: (reply) => (
+      <span className="flex flex-col gap-3">
+        <UserBubble>What’s left today?</UserBubble>
+        {reply ? (
+          <span className="flex items-start gap-2">
+            <Spark />
+            <span className="pt-0.5 text-sm leading-relaxed text-product">{reply}</span>
+          </span>
+        ) : null}
+      </span>
+    ),
+  },
+  {
+    label: 'Message box',
+    field: 'property',
+    className: '',
+    view: (property) => <span className="truncate text-sm text-muted">Ask about {property}</span>,
+  },
+];
 
 const AppContext = createContext<AppState | null>(null);
 
@@ -39,118 +86,104 @@ function ContextProvider({ store, children }: { store: Store<AppState>; children
   return <AppContext.Provider value={state}>{children}</AppContext.Provider>;
 }
 
-function Card({
-  island,
-  value,
-  counter,
-}: {
-  island: Island;
-  value: string;
-  counter: RefObject<HTMLSpanElement | null>;
-}) {
+/** Counts real renders. Nothing here is scripted. */
+function PartCard({ part, value, log }: { part: Part; value: string; log: Store<Log> }) {
+  const counter = useRenderFlash<HTMLSpanElement>(() =>
+    log.set(({ updates, parts }) => ({
+      updates: updates + 1,
+      parts: parts.includes(part.label) ? parts : [...parts, part.label],
+    })),
+  );
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-field border border-app-line bg-product-bg p-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-mono text-xs text-muted">{island.label}</span>
-        <span className="flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
-          updates
-          <span
-            ref={counter}
-            className="inline-block min-w-5 rounded-control px-1 text-center text-ink tabular-nums"
-          />
+    <div data-part className={cx(CARD, 'flex flex-col gap-2 p-2.5', part.className)}>
+      <span className="flex flex-wrap items-center justify-between gap-x-2 font-mono text-xs text-muted">
+        {part.label}
+        <span className="text-product-accent tabular-nums">
+          <span ref={counter} />
+          <span className="sr-only"> updates</span>
         </span>
-      </div>
-      <span className="truncate text-sm tracking-product text-product">{value}</span>
+      </span>
+      {part.view(value)}
     </div>
   );
 }
 
-function useReport(log: Store<RenderLog>, label: string) {
-  return useRenderFlash<HTMLSpanElement>(() =>
-    log.set((current) =>
-      current.rendered.includes(label)
-        ? {}
-        : { rendered: [...current.rendered, label] },
-    ),
-  );
-}
-
-const ContextIsland = memo(function ContextIsland({
-  island,
-  log,
-}: {
-  island: Island;
-  log: Store<RenderLog>;
-}) {
+const ContextPart = memo(function ContextPart({ part, log }: { part: Part; log: Store<Log> }) {
   const state = useContext(AppContext);
-  const counter = useReport(log, island.label);
-  return <Card island={island} value={state ? island.format(state) : ''} counter={counter} />;
+  return <PartCard part={part} value={state?.[part.field] ?? ''} log={log} />;
 });
 
-const StoreIsland = memo(function StoreIsland({
-  island,
+const StorePart = memo(function StorePart({
+  part,
   store,
   log,
 }: {
-  island: Island;
+  part: Part;
   store: Store<AppState>;
-  log: Store<RenderLog>;
+  log: Store<Log>;
 }) {
   /* Subscribes to one field. A change anywhere else in the store is
      compared, found equal, and skipped without rendering. */
-  const value = useStore(store, (state) => state[island.field]);
-  const counter = useReport(log, island.label);
-  return (
-    <Card
-      island={island}
-      value={island.format({ ...store.get(), [island.field]: value })}
-      counter={counter}
-    />
-  );
+  const value = useStore(store, (state) => state[part.field]);
+  return <PartCard part={part} value={value} log={log} />;
 });
 
-function Summary({ log }: { log: Store<RenderLog> }) {
-  const { action, rendered } = useStore(log, (state) => state);
+function Summary({ log }: { log: Store<Log> }) {
+  const { ran, updates, parts } = useStore(log, (state) => state);
   return (
-    <p role="status" className="m-0 min-h-10 text-sm leading-relaxed text-muted">
-      {action ? (
+    <p className="m-0 min-h-10 text-sm leading-relaxed text-muted">
+      {ran ? (
         <>
-          <span className="text-ink">
-            {rendered.length} of {ISLANDS.length} parts updated
-          </span>
-          : {rendered.join(', ')}.
+          <span className="font-medium text-product-accent tabular-nums">
+            {updates} {updates === 1 ? 'update' : 'updates'}
+          </span>{' '}
+          in {parts.length} of {PARTS.length} parts: {parts.join(', ')}.
         </>
       ) : (
-        'Press a button to see what updates.'
+        'Stream a reply, then try it again with “everything”.'
       )}
     </p>
   );
 }
 
-const cycle = (options: { label: string }[], current: string) =>
-  options[(options.findIndex((option) => option.label === current) + 1) % options.length].label;
-
-type Via = 'context' | 'store';
-
 export function AppTile() {
   const [via, setVia] = useState<Via>('store');
+  const [streaming, setStreaming] = useState(false);
   const [store] = useState(() =>
-    createStore<AppState>({ scope: SCOPES[0].label, mode: AGENT_MODES[0].label, unread: 3 }),
+    createStore<AppState>({ property: PROPERTIES[0], unread: '3', reply: '' }),
   );
-  const [log] = useState(() => createStore<RenderLog>({ action: '', rendered: [] }));
+  const [log] = useState(() => createStore<Log>(EMPTY_LOG));
+  /* Each run remounts the parts, so their counts always add up to the total. */
+  const [run, setRun] = useState(0);
+  const timer = useRef(0);
 
-  const act = (action: string, update: (state: AppState) => Partial<AppState>) => {
-    log.set({ action, rendered: [] });
-    store.set(update);
+  const stop = () => {
+    window.clearInterval(timer.current);
+    setStreaming(false);
+  };
+  useEffect(() => () => window.clearInterval(timer.current), []);
+
+  const stream = () => {
+    stop();
+    store.set({ reply: '' });
+    setRun((count) => count + 1);
+    setStreaming(true);
+    let shown = 0;
+    timer.current = window.setInterval(() => {
+      if (shown === 0) log.set({ ...EMPTY_LOG, ran: true });
+      shown += 1;
+      store.set({ reply: REPLY.slice(0, shown).join(' ') });
+      if (shown === REPLY.length) stop();
+    }, WORD_MS);
   };
 
-  const islands = (
-    <div className="grid grid-cols-2 gap-2">
-      {ISLANDS.map((island) =>
+  const parts = (
+    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] grid-rows-[auto_1fr_auto] gap-2">
+      {PARTS.map((part) =>
         via === 'context' ? (
-          <ContextIsland key={island.id} island={island} log={log} />
+          <ContextPart key={part.label} part={part} log={log} />
         ) : (
-          <StoreIsland key={island.id} island={island} store={store} log={log} />
+          <StorePart key={part.label} part={part} store={store} log={log} />
         ),
       )}
     </div>
@@ -168,30 +201,38 @@ export function AppTile() {
           ]}
           value={via}
           onChange={(next) => {
-            log.set({ action: '', rendered: [] });
+            stop();
+            store.set({ reply: '' });
+            log.set(EMPTY_LOG);
             setVia(next);
           }}
         />
       </div>
 
-      {/* Remounted on switch so both modes start from a zero count. */}
-      <div key={via}>
-        {via === 'context' ? (
-          <ContextProvider store={store}>{islands}</ContextProvider>
-        ) : (
-          islands
-        )}
-      </div>
+      {/* Remounted on switch and on each run, so counts start from zero. */}
+      <LilacStage key={`${via}-${run}`} class="flex-1">
+        {via === 'context' ? <ContextProvider store={store}>{parts}</ContextProvider> : parts}
+      </LilacStage>
 
       <div role="group" aria-label="Change app state" className="flex flex-wrap gap-1.5">
-        <Button size="sm" onClick={() => act('Change property', (s) => ({ scope: cycle(SCOPES, s.scope) }))}>
-          change property
+        <Button size="sm" tone="solid" disabled={streaming} onClick={stream}>
+          {streaming ? 'streaming…' : 'stream a reply'}
         </Button>
-        <Button size="sm" onClick={() => act('New message', (s) => ({ unread: s.unread + 1 }))}>
-          new message
-        </Button>
-        <Button size="sm" onClick={() => act('Change mode', (s) => ({ mode: cycle(AGENT_MODES, s.mode) }))}>
-          change mode
+        <Button
+          size="sm"
+          disabled={streaming}
+          onClick={() => {
+            stop();
+            setRun((count) => count + 1);
+            timer.current = window.setTimeout(() => {
+              log.set({ ...EMPTY_LOG, ran: true });
+              store.set(({ property }) => ({
+                property: PROPERTIES[(PROPERTIES.indexOf(property) + 1) % PROPERTIES.length],
+              }));
+            }, WORD_MS);
+          }}
+        >
+          switch property
         </Button>
       </div>
 

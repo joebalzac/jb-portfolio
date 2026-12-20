@@ -10,6 +10,8 @@ const SEED: Tour[] = [
   { id: 15, name: 'Nadia Haddad', time: '3:30', shown: true },
 ];
 
+export const openTours = (tours: Tour[]) => tours.filter((tour) => !tour.shown);
+
 /** A fake backend with real latency. One per demo, so a reset starts clean. */
 export function createTourServer() {
   let tours = SEED.map((tour) => ({ ...tour }));
