@@ -60,6 +60,54 @@ export function UserBubble({ children }: { children: ReactNode }) {
   );
 }
 
+/** The assistant's avatar: a four-point spark. */
+export function Spark() {
+  return (
+    <span
+      aria-hidden
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-product-accent text-bg"
+    >
+      <svg viewBox="0 0 12 12" className="size-3" fill="currentColor">
+        <path d="M6 .8C6.500 3.700 7.800 5.200 11 6 7.800 6.800 6.500 8.300 6 11.200 5.500 8.300 4.200 6.800 1 6 4.200 5.200 5.500 3.700 6 .8Z" />
+      </svg>
+    </span>
+  );
+}
+
+/** An answer from the assistant, with its avatar. */
+export function AiRow({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <Spark />
+      <div className="min-w-0 flex-1 pt-0.5">{children}</div>
+    </div>
+  );
+}
+
+/** One plain sentence under a demo: what just happened, and why. */
+export function Caption({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 text-sm leading-relaxed wrap-anywhere text-muted tabular-nums">{children}</p>
+  );
+}
+
+function NoticeIcon({ tone }: { tone: 'info' | 'alert' }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      className={cx('mt-0.5 size-4 shrink-0', tone === 'alert' ? 'text-product-alert' : 'text-product-accent')}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    >
+      <circle cx="8" cy="8" r="6.3" />
+      <path d={tone === 'alert' ? 'M8 4.8v3.800M8 11v.01' : 'M8 7.500v3.600M8 5v.01'} />
+    </svg>
+  );
+}
+
 /** Inline message for a state the reader may need to act on. */
 export function Notice({
   tone = 'info',
@@ -76,12 +124,14 @@ export function Notice({
     <div
       role={tone === 'alert' ? 'alert' : 'status'}
       className={cx(
-        'rounded-lg border px-3.5 py-3 text-sm leading-product tracking-product motion-safe:animate-message-enter',
+        'flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm leading-product tracking-product motion-safe:animate-message-enter',
         tone === 'alert'
           ? 'border-product-alert/25 bg-product-alert/5'
           : 'border-product-line bg-product-soft',
       )}
     >
+      <NoticeIcon tone={tone} />
+      <div className="min-w-0 flex-1">
       <p
         className={cx(
           'm-0 font-medium',
@@ -96,6 +146,7 @@ export function Notice({
       {actions ? (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">{actions}</div>
       ) : null}
+      </div>
     </div>
   );
 }

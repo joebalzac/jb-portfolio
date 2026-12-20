@@ -9,7 +9,7 @@ import {
   isAbort,
   type HistoryMessage,
 } from './api';
-import { Readout, UserBubble } from './shared';
+import { AiRow, Caption, Readout, UserBubble } from './shared';
 
 const PAGE_SIZE = 12;
 /** How near the bottom still counts as following along. */
@@ -137,7 +137,7 @@ export function HistoryTile() {
             setFailNext(!failNext);
           }}
         >
-          fail next load
+          make the next load fail
         </Button>
         <Button size="sm" onClick={receive} disabled={messages.length === 0}>
           new message arrives
@@ -191,7 +191,9 @@ export function HistoryTile() {
               {message.role === 'user' ? (
                 <UserBubble>{userMessageText(message)}</UserBubble>
               ) : (
-                <AssistantBlocks blocks={message.blocks} />
+                <AiRow>
+                  <AssistantBlocks blocks={message.blocks} />
+                </AiRow>
               )}
             </div>
           ))}
@@ -206,10 +208,9 @@ export function HistoryTile() {
         ) : null}
       </div>
 
-      <Readout>
-        {messages.length} of {total} messages in the DOM. Scroll up; the #
-        labels hold still.
-      </Readout>
+      <Caption>
+        Showing {messages.length} of {total} messages. Scroll up to load more.
+      </Caption>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { isAbort, listProspects, type ProspectPage } from './api';
-import { Notice, Readout } from './shared';
+import { AiRow, Caption, Notice } from './shared';
 
 const PAGE_SIZE = 8;
 const DEBOUNCE_MS = 250;
@@ -31,10 +31,9 @@ export function PaginationTile() {
   const [pending, setPending] = useState(true);
   const [failed, setFailed] = useState(false);
   const [failNext, setFailNext] = useState(false);
-  const [log, setLog] = useState<string[]>([]);
+  const [skipped, setSkipped] = useState(0);
+  const [tookMs, setTookMs] = useState<number | null>(null);
   const failNextRef = useRef(false);
-
-  const addLog = (line: string) => setLog((lines) => [line, ...lines].slice(0, 3));
 
   /* Debounced so typing a name is one request, not one per keystroke. */
   useEffect(() => {
@@ -47,7 +46,6 @@ export function PaginationTile() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const path = `GET /prospects?page=${page}${query ? `&q=${encodeURIComponent(query)}` : ''}`;
     const startedAt = performance.now();
     const fail = failNextRef.current;
     failNextRef.current = false;
@@ -65,18 +63,17 @@ export function PaginationTile() {
       .then((result) => {
         setData(result);
         setPending(false);
-        addLog(`${path} → 200 · ${Math.round(performance.now() - startedAt)}ms`);
+        setTookMs(performance.now() - startedAt);
       })
       .catch((error: unknown) => {
         /* Superseded by a newer request, whose result is the one that counts.
            Without the abort, a slow page 2 could overwrite a fast page 3. */
         if (isAbort(error)) {
-          addLog(`${path} → aborted, superseded`);
+          setSkipped((count) => count + 1);
           return;
         }
         setPending(false);
         setFailed(true);
-        addLog(`${path} → 500`);
       });
 
     return () => controller.abort();
@@ -107,11 +104,11 @@ export function PaginationTile() {
             setFailNext(!failNext);
           }}
         >
-          fail next request
+          make the next one fail
         </Button>
       </div>
 
-      <div className="min-h-84" aria-busy={pending}>
+      <div className="min-h-80" aria-busy={pending}>
         {data === null && !failed ? <SkeletonRows /> : null}
 
         {data === null && failed ? (
@@ -128,11 +125,13 @@ export function PaginationTile() {
 
         {data !== null ? (
           <div className="flex flex-col gap-2.5">
-            <p className="m-0 text-sm tracking-product text-product">
+            <AiRow>
+              <p className="m-0 text-sm tracking-product text-product">
               {empty
                 ? `No prospects match “${query}”.`
-                : `${format(data.total)} prospects haven’t heard back in 30 days. Oldest first.`}
-            </p>
+                : `${format(data.total)} prospects haven’t heard back in 30 days.`}
+              </p>
+            </AiRow>
 
             {failed ? (
               <Notice
@@ -167,7 +166,7 @@ export function PaginationTile() {
 
             {empty ? (
               <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-product-line">
-                <Readout>Try a different name or property.</Readout>
+                <Caption>Try a different name or property.</Caption>
                 <Button size="sm" onClick={() => setInput('')}>
                   clear search
                 </Button>
@@ -226,10 +225,17 @@ export function PaginationTile() {
         </div>
       </div>
 
-      <div className="flex min-h-14 flex-col gap-0.5 border-t border-line pt-2.5">
-        {log.map((line, index) => (
-          <Readout key={`${line}-${index}`}>{line}</Readout>
-        ))}
+      <div className="border-t border-line pt-3">
+        <Caption>
+          {pending || tookMs === null
+            ? 'Loading…'
+            : failed
+              ? 'That page didn’t load.'
+              : `Page ${format(page)} loaded in ${(tookMs / 1000).toFixed(1)}s.`}{' '}
+          {skipped > 0
+            ? `${skipped} ${skipped === 1 ? 'request' : 'requests'} cancelled because you moved on.`
+            : 'Click › quickly to see skipped pages get cancelled.'}
+        </Caption>
       </div>
     </div>
   );

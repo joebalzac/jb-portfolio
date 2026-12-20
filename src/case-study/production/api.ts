@@ -158,10 +158,13 @@ export async function streamReply({
   }
 }
 
+const RENEWALS_REPLY =
+  'Renewals are up this quarter: 64 of 81 residents renewed, or 79%. Caladan Lofts did best at 86%. Nine offers are still waiting on an answer.';
+
 /** Resolves after `ms`, or never, the way a slow or hung backend behaves. */
 export async function waitForReply(ms: number, signal: AbortSignal) {
   await sleep(Number.isFinite(ms) ? ms : 60 * 60 * 1000, signal);
-  return REPLY;
+  return RENEWALS_REPLY;
 }
 
 /* -------------------------------------------------------------- the prompt */
@@ -175,7 +178,7 @@ export async function submitPrompt(text: string, signal: AbortSignal) {
     if (!KNOWN_MENTIONS.has(mention.toLowerCase())) {
       throw new ApiError(
         'validation',
-        `No property called “@${mention}” in this portfolio. Check the name, or choose one with @.`,
+        `No property called “@${mention}” here. Check the name and try again.`,
       );
     }
   }

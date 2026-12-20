@@ -166,15 +166,14 @@ export function Production() {
   return (
     <CaseSection id="production" number="03" title="Out of the happy path">
       <Reveal>
-        <h3 className="max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
-          A prototype shows the answer. Production has to handle everything
-          else.
+        <h3 className="max-w-2xl text-balance text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
+          A prototype shows the answer. Production handles everything else.
         </h3>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Sections 01 and 02 run on fixtures that always arrive, on time and in
-          shape. These tiles take that away. Each one runs against a simulated
-          API in the browser: the requests, aborts, retries and validation are
-          real code, and the failures are injected so you can trigger them.
+          Connections drop, answers run slow and text gets too long. These demos
+          show what people see when that happens. The server is simulated, but
+          the code handling each problem is real, so you can break things
+          yourself.
         </p>
       </Reveal>
 

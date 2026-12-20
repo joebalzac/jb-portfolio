@@ -20,7 +20,7 @@ export function SharingGallery() {
 
       <Tile
         label="Change one side"
-        note="Design can change the look and engineering can change the source. Neither has to wait for the other."
+        note="Design can change the look, engineering can change the source."
         footer="Both designs call the same useTours(). The API here is simulated."
       >
         <SwapTile key={resetToken} />

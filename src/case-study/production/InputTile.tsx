@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../ds';
 import { Composer } from '../../components/assistant/Composer';
 import { ApiError, isAbort, submitPrompt } from './api';
-import { Readout } from './shared';
+import { Caption } from './shared';
 
 const MAX_CHARS = 2000;
 const COUNT_FROM = MAX_CHARS * 0.8;
@@ -13,8 +13,8 @@ const LONG_PASTE = 'Summarize every tour note from Caladan Lofts this quarter. '
 const PRESETS = [
   { label: 'too long', value: LONG_PASTE },
   { label: 'only spaces', value: '      ' },
-  { label: 'unknown @mention', value: 'How is occupancy at @GhostLofts?' },
-  { label: 'valid', value: 'How is occupancy at @Caladan?' },
+  { label: 'unknown property', value: 'How is occupancy at @GhostLofts?' },
+  { label: 'works', value: 'How is occupancy at @Caladan?' },
 ] as const;
 
 export function InputTile() {
@@ -23,8 +23,7 @@ export function InputTile() {
   const [mode, setMode] = useState('full');
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState<string>();
-  const [log, setLog] = useState('nothing sent yet');
-  const [requests, setRequests] = useState(0);
+  const [log, setLog] = useState('Not sent yet.');
 
   /* A ref, not state: two Enter presses can land before React re-renders. */
   const inFlight = useRef(false);
@@ -48,24 +47,25 @@ export function InputTile() {
     setValue(next);
     /* The server's objection was to the old text, so it clears with an edit. */
     setServerError(undefined);
+    setLog('Not sent yet.');
   };
 
   const submit = async () => {
     if (inFlight.current || clientError || serverError || !value.trim()) return;
     inFlight.current = true;
     setBusy(true);
-    setRequests((count) => count + 1);
+    setLog('Checking with the server…');
     controller.current = new AbortController();
 
     try {
-      const { id } = await submitPrompt(value, controller.current.signal);
-      setLog(`201 created · ${id}`);
+      await submitPrompt(value, controller.current.signal);
+      setLog('Sent.');
       setValue('');
     } catch (error) {
       if (isAbort(error)) return;
       if (error instanceof ApiError) {
         setServerError(error.message);
-        setLog(`422 rejected · ${error.requestId} · draft kept`);
+        setLog('The server sent it back. Your draft is still here.');
       }
     } finally {
       inFlight.current = false;
@@ -77,7 +77,12 @@ export function InputTile() {
     <div className="flex flex-1 flex-col gap-3">
       <div role="group" aria-label="Try a prompt" className="flex flex-wrap gap-1.5">
         {PRESETS.map((preset) => (
-          <Button key={preset.label} size="sm" onClick={() => edit(preset.value)}>
+          <Button
+            key={preset.label}
+            size="sm"
+            tone={value === preset.value ? 'active' : 'ghost'}
+            aria-pressed={value === preset.value}
+            onClick={() => edit(preset.value)}>
             {preset.label}
           </Button>
         ))}
@@ -96,10 +101,9 @@ export function InputTile() {
         hint={hint}
       />
 
-      <Readout>
-        {format(value.length)} / {format(MAX_CHARS)} · {requests}{' '}
-        {requests === 1 ? 'request' : 'requests'} · {log}
-      </Readout>
+      <Caption>
+        {log} {format(value.length)} of {format(MAX_CHARS)} characters.
+      </Caption>
     </div>
   );
 }

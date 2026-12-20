@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
+import { StarsIcon } from '../../components/assistant/AppIcon';
 import { SuggestionCard } from '../../components/assistant/SuggestionCard';
-import { cx, text } from '../../ds';
-import { Segmented, UserBubble } from './shared';
+import { cx } from '../../ds';
+import { Caption, Readout, Segmented, UserBubble } from './shared';
 
 const LONG_TITLE =
   'Reconcile every outstanding renewal offer across all properties in the portfolio against the current concession schedule';
@@ -18,10 +19,10 @@ const LONG_NOTE =
 type CaseId = 'card' | 'link' | 'table' | 'chips';
 
 const CASES: readonly { value: CaseId; label: string; fix: string }[] = [
-  { value: 'card', label: 'Long card', fix: 'Clamped to a fixed line count, with the full text in the tooltip.' },
-  { value: 'link', label: 'Unbroken link', fix: 'Breaks anywhere, in bubbles and answers alike.' },
-  { value: 'table', label: 'Wide table', fix: 'Long cells truncate. The table scrolls inside its own box, never the page.' },
-  { value: 'chips', label: 'Long chips', fix: 'Chips truncate to the column and the row wraps. Tags can’t be two lines tall.' },
+  { value: 'card', label: 'long card', fix: 'The text stops after a few lines. Hover to read all of it.' },
+  { value: 'link', label: 'long link', fix: 'The link wraps, so it never runs off the edge.' },
+  { value: 'table', label: 'wide table', fix: 'Long cells are cut short, and the table scrolls inside its own box.' },
+  { value: 'chips', label: 'long buttons', fix: 'Long buttons are cut short and move to a new line.' },
 ];
 
 const TABLE = {
@@ -49,7 +50,9 @@ function Prototype({ id }: { id: CaseId }) {
   if (id === 'card') {
     return (
       <div className="flex w-full items-center gap-3.5 rounded-xl border border-app-line bg-product-bg px-4 py-3.5">
-        <span className="size-9.5 shrink-0 self-start rounded-field bg-app-purple-0" />
+        <span className="grid size-9.5 shrink-0 place-items-center self-start rounded-field bg-app-purple-0 text-app-purple-5">
+          <StarsIcon className="size-4.5" />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-app-ink">{LONG_TITLE}</span>
           <span className="mt-1.5 block text-sm text-app-muted">{LONG_DESCRIPTION}</span>
@@ -141,7 +144,21 @@ function Frame({
 }) {
   return (
     <figure className="m-0 flex min-w-0 flex-col gap-2">
-      <figcaption className={text({ variant: 'eyebrow' })}>{label}</figcaption>
+      <figcaption className="flex items-center gap-1.5">
+        <svg
+          aria-hidden
+          viewBox="0 0 12 12"
+          className={cx('size-3', broken ? 'text-product-alert' : 'text-product-accent')}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={broken ? 'm3 3 6 6M9 3l-6 6' : 'm2.500 6.300 2.300 2.300 4.700-5'} />
+        </svg>
+        <Readout>{label}</Readout>
+      </figcaption>
       {/* A fixed height for both, so a card that grows forever reads as broken
           instead of pushing the page down. */}
       <div
@@ -164,14 +181,14 @@ export function OverflowTile() {
     <div className="flex flex-col gap-3">
       <Segmented label="Content" options={CASES} value={id} onChange={setId} />
       <div className="grid gap-3 md:grid-cols-2">
-        <Frame label="prototype" broken>
+        <Frame label="before" broken>
           <Prototype id={id} />
         </Frame>
-        <Frame label="production">
+        <Frame label="after">
           <Production id={id} />
         </Frame>
       </div>
-      <p className="m-0 text-xs leading-relaxed text-muted">{fix}</p>
+      <Caption>{fix}</Caption>
     </div>
   );
 }

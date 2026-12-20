@@ -13,19 +13,19 @@ import {
   type ApiErrorKind,
   type Scenario,
 } from './api';
-import { Notice, Readout, Segmented, Stage, UserBubble } from './shared';
+import { AiRow, Caption, Notice, Segmented, Spark, Stage, UserBubble } from './shared';
 
 const PROMPT = 'Who haven’t I marked shown from today’s tours?';
 const MAX_RETRIES = 2;
 const TIMEOUT_MS = 4000;
 
 const SCENARIOS: readonly { value: Scenario; label: string }[] = [
-  { value: 'dropped', label: 'Drops mid-reply' },
-  { value: 'rate_limit', label: '429' },
-  { value: 'server', label: '500' },
-  { value: 'offline', label: 'Offline' },
-  { value: 'timeout', label: 'Timeout' },
-  { value: 'ok', label: 'Success' },
+  { value: 'dropped', label: 'connection drops' },
+  { value: 'rate_limit', label: 'too busy' },
+  { value: 'server', label: 'server error' },
+  { value: 'offline', label: 'offline' },
+  { value: 'timeout', label: 'no answer' },
+  { value: 'ok', label: 'works' },
 ];
 
 /** How many attempts the injected failure lasts, then the server recovers. */
@@ -109,13 +109,13 @@ function WaitNotice({
   if (status.kind === 'rate_limit') {
     return (
       <Notice title="The AI is at capacity." actions={stop}>
-        Sending again in {seconds}s, the wait the server asked for.
+        Sending again in {seconds}s.
       </Notice>
     );
   }
   return (
     <Notice title="Something went wrong on our side." actions={stop}>
-      Retrying in {seconds}s (attempt {status.attempt + 1} of {MAX_RETRIES + 1}).
+      Trying again in {seconds}s. This will be try {status.attempt + 1} of {MAX_RETRIES + 1}.
     </Notice>
   );
 }
@@ -247,19 +247,22 @@ export function FailureTile({ inView }: { inView: boolean }) {
 
             {status.type === 'sending' && !partial ? (
               <p className="m-0 flex items-center justify-between gap-3 text-sm tracking-product text-product-muted">
-                <span className="motion-safe:animate-working-pulse">
-                  Planning next moves
+                <span className="flex items-center gap-2.5">
+                  <Spark />
+                  <span className="motion-safe:animate-working-pulse">Planning next moves</span>
                 </span>
                 {status.attempt > 1 ? (
                   <span className="font-mono text-xs">
-                    attempt {status.attempt} of {MAX_RETRIES + 1}
+                    try {status.attempt} of {MAX_RETRIES + 1}
                   </span>
                 ) : null}
               </p>
             ) : null}
 
             {partial ? (
-              <AssistantBlocks blocks={[{ type: 'text', text: partial }]} />
+              <AiRow>
+                <AssistantBlocks blocks={[{ type: 'text', text: partial }]} />
+              </AiRow>
             ) : null}
 
             {status.type === 'waiting' ? (
@@ -278,7 +281,7 @@ export function FailureTile({ inView }: { inView: boolean }) {
                     <Button size="sm" onClick={restoreToComposer}>
                       edit question
                     </Button>
-                    <span className="ml-auto font-mono text-xs">
+                    <span className="ml-auto font-mono text-xs text-muted">
                       ref {status.requestId}
                     </span>
                   </>
@@ -290,7 +293,7 @@ export function FailureTile({ inView }: { inView: boolean }) {
           </>
         ) : (
           <div className="flex flex-1 items-center justify-center">
-            <Readout>Pick a failure above, or send your own question.</Readout>
+            <Caption>Pick a problem above, or ask your own question.</Caption>
           </div>
         )}
       </Stage>
@@ -310,7 +313,7 @@ export function FailureTile({ inView }: { inView: boolean }) {
         onScopeChange={setScope}
         mode={mode}
         onModeChange={setMode}
-        placeholder="Ask anything. The failure selected above will hit it."
+        placeholder="Ask anything. The problem you picked will happen to it."
       />
     </div>
   );

@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from 'react';
 import { Button, cx } from '../../ds';
-import { Readout, Segmented, UserBubble } from '../production/shared';
-import { CARD, DemoStage, Spark } from './parts';
+import { Readout, Segmented, Spark, UserBubble } from '../production/shared';
+import { CARD, DemoStage } from './parts';
 import { createStore, useStore, type Store } from './store';
 import { useRenderFlash } from './useRenderFlash';
 

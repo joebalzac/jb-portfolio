@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Button, cx } from '../../ds';
-import { UserBubble } from '../production/shared';
+import { Spark, UserBubble } from '../production/shared';
 import { useFlash } from './flash';
-import { Avatar, Bone, CARD, DoneMark, HookPill, DemoStage, Spark } from './parts';
+import { Avatar, Bone, CARD, DoneMark, HookPill, DemoStage } from './parts';
 import { mutate, QueryClient, useQuery } from './query';
 import { createTourServer, openTours, type Tour } from './server';
 

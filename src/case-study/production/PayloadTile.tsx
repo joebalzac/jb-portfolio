@@ -2,16 +2,18 @@ import { Component, useMemo, useState, type ReactNode } from 'react';
 import { AssistantBlocks } from '../../components/assistant/AssistantBlocks';
 import { parseBlocks } from '../../components/assistant/parseBlocks';
 import type { MessageBlock } from '../../components/assistant/types';
-import { Notice, Readout, Segmented, Stage } from './shared';
+import { AiRow, Notice, Readout, Segmented, Stage } from './shared';
 
-const stringify = (value: unknown) => JSON.stringify(value, null, 1);
+/** One part of the answer per line, so the broken one is easy to spot. */
+const stringify = (parts: unknown[]) =>
+  `[\n${parts.map((part) => `  ${JSON.stringify(part)}`).join(',\n')}\n]`;
 
 type PayloadId = 'valid' | 'unknown' | 'missing' | 'uneven' | 'gateway';
 
 const PAYLOADS: readonly { value: PayloadId; label: string; body: string }[] = [
   {
     value: 'unknown',
-    label: 'Unknown block',
+    label: 'unknown part',
     body: stringify([
       { type: 'text', text: 'Occupancy is up 2% this quarter.' },
       { type: 'chart', series: [91, 92, 93] },
@@ -20,7 +22,7 @@ const PAYLOADS: readonly { value: PayloadId; label: string; body: string }[] = [
   },
   {
     value: 'missing',
-    label: 'Missing field',
+    label: 'missing list',
     body: stringify([
       { type: 'text', text: 'These renewals are due this week.' },
       { type: 'list', ordered: true },
@@ -28,7 +30,7 @@ const PAYLOADS: readonly { value: PayloadId; label: string; body: string }[] = [
   },
   {
     value: 'uneven',
-    label: 'Uneven rows',
+    label: 'uneven table',
     body: stringify([
       {
         type: 'table',
@@ -43,12 +45,12 @@ const PAYLOADS: readonly { value: PayloadId; label: string; body: string }[] = [
   },
   {
     value: 'gateway',
-    label: '502 HTML',
+    label: 'error page',
     body: '<html><body><h1>502 Bad Gateway</h1></body></html>',
   },
   {
     value: 'valid',
-    label: 'Valid',
+    label: 'works',
     body: stringify([
       { type: 'text', text: 'Two renewals are due this week.' },
       { type: 'list', items: ['Unit 4B', 'Unit 7A'] },
@@ -84,14 +86,17 @@ function Guarded({ body }: { body: string }) {
   if (!result.ok) {
     return (
       <Notice tone="alert" title="The AI couldn’t read that response.">
-        Nothing was shown from it. Log: {result.reason}.
+        Nothing broken was shown. Try asking again.
+        <span className="mt-1 block font-mono text-xs">{result.reason}</span>
       </Notice>
     );
   }
 
   return (
     <div className="flex flex-col gap-2.5">
-      <AssistantBlocks blocks={result.blocks} />
+      <AiRow>
+        <AssistantBlocks blocks={result.blocks} />
+      </AiRow>
       {result.issues.length > 0 ? (
         <Notice title="Part of this answer may be missing.">
           <ul className="m-0 list-none p-0 font-mono text-xs">
@@ -119,17 +124,18 @@ export function PayloadTile() {
         onChange={setPayload}
       />
 
-      <pre className="m-0 max-h-40 overflow-auto rounded-field border border-line bg-card p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
+      <Readout>what the server sent</Readout>
+      <pre className="-mt-1 mb-0 h-36 overflow-auto rounded-field border border-line bg-card p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
         {body}
       </pre>
 
       <div className="flex items-center justify-between gap-3">
-        <Readout>parseBlocks()</Readout>
+        <Readout>what people see</Readout>
         <Segmented
-          label="Validation at the boundary"
+          label="Response checks"
           options={[
-            { value: 'on', label: 'on' },
-            { value: 'off', label: 'off' },
+            { value: 'on', label: 'with checks' },
+            { value: 'off', label: 'without' },
           ]}
           value={guard}
           onChange={setGuard}
@@ -144,11 +150,11 @@ export function PayloadTile() {
           <Boundary
             key={payload}
             fallback={(error) => (
-              <Notice tone="alert" title="The real renderer just threw.">
+              <Notice tone="alert" title="This just crashed.">
                 <span className="font-mono text-xs">{error.message}</span>
                 <span className="mt-1 block">
-                  Caught here for the demo. With no boundary, this unmounts the
-                  whole app and leaves a blank page.
+                  It’s caught here for the demo. In a real app, this could leave
+                  people with a blank page.
                 </span>
               </Notice>
             )}
