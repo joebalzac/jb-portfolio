@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Button,
   ButtonLink,
@@ -24,8 +23,6 @@ export function DesignSystemPage({
 }: {
   onNavigate: (to: string) => void;
 }) {
-  const [themed, setThemed] = useState(false);
-
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
@@ -71,9 +68,6 @@ export function DesignSystemPage({
               </ButtonLink>
               <ButtonLink href="#components" size="lg">
                 Components
-              </ButtonLink>
-              <ButtonLink href="#theming" size="lg">
-                Theming
               </ButtonLink>
             </div>
           </div>
@@ -271,179 +265,6 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
           </Surface>
         </Section>
 
-        {/* --------------------------------------------------------- theming */}
-        <Section
-          id="theming"
-          number="08"
-          title="Theming"
-          lede="The components never name a colour. They name a token, and a wrapper decides what that token means."
-        >
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              tone={themed ? 'ghost' : 'active'}
-              onClick={() => setThemed(false)}
-            >
-              portfolio
-            </Button>
-            <Button
-              tone={themed ? 'active' : 'ghost'}
-              onClick={() => setThemed(true)}
-            >
-              ai interface
-            </Button>
-            <Text variant="mono">
-              {themed ? '.theme-assistant' : ':root'} — same markup, rebound tokens
-            </Text>
-          </div>
-
-          <div className={themed ? 'theme-assistant' : undefined}>
-            <Surface tone="sunken" pad="lg" class="mt-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <Button tone="solid">solid</Button>
-                <Button>ghost</Button>
-                <Button tone="active">active</Button>
-                <Chip tone="accent">accent</Chip>
-                <IconButton label="Example" tone="outlined">
-                  ›
-                </IconButton>
-              </div>
-              <Text variant="body" class="mt-5">
-                Nothing above re-rendered with different classes. The{' '}
-                <code className="font-mono text-product-chip text-ink">
-                  --color-*
-                </code>{' '}
-                variables underneath them changed.
-              </Text>
-            </Surface>
-          </div>
-
-          <CodeExcerpt
-            file="src/index.css"
-            note="theme scope"
-            source={`.theme-assistant {
-  --color-ink: #0e0d0c;
-  --color-muted: #7a7977;
-  --color-line: #dddcda;
-  --color-accent: #6b4fff;
-}`}
-          />
-        </Section>
-        {/* --------------------------------------------------------- quality */}
-        <Section
-          id="quality"
-          number="09"
-          title="Quality"
-          lede="Contract tests for the promises components make, and a snapshot that fails the build when styling moves without anyone deciding it should."
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Surface tone="sunken" pad="lg">
-              <Text variant="eyebrow">accessibility contracts</Text>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {[
-                  'IconButton always has an accessible name',
-                  'Button defaults to type="button"',
-                  'Every interactive recipe carries a focus ring',
-                  'Disabled is both visual and functional',
-                  'External links get rel="noreferrer"',
-                  'No component hardcodes a hex value',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-accent" />
-                    <Text variant="detail">{item}</Text>
-                  </li>
-                ))}
-              </ul>
-            </Surface>
-
-            <Surface tone="sunken" pad="lg">
-              <Text variant="eyebrow">visual change detection</Text>
-              <Text variant="detail" class="mt-4">
-                52 variants, each snapshotted as its rendered class string. For
-                a token-driven system that is most of what pixel regression
-                buys: if the classes did not change, the render cannot have.
-                Honest limit — it would not catch a token value changing
-                underneath.
-              </Text>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Chip tone="filled">node --test</Chip>
-                <Chip tone="filled">no jest</Chip>
-                <Chip tone="filled">no jsdom</Chip>
-                <Chip tone="accent">0 new deps</Chip>
-              </div>
-            </Surface>
-          </div>
-
-          <CodeExcerpt
-            file="scripts/ds-contract.tsx"
-            note="one of thirteen"
-            source={`test('every interactive recipe carries a visible focus ring', () => {
-  for (const [name, recipe] of [['button', button], ['link', link]]) {
-    assert.ok(
-      recipe().includes('focus-visible:'),
-      \`\${name} must style :focus-visible — keyboard users need to see focus\`,
-    );
-  }
-});`}
-          />
-        </Section>
-
-        {/* ----------------------------------------------------- measurement */}
-        <Section
-          id="measurement"
-          number="10"
-          title="Measurement"
-          lede="A system you cannot measure is a folder. npm run ds:audit reports adoption and duplication over the source — no browser, no dependencies."
-        >
-          <Surface tone="sunken" pad="lg">
-            <pre className="overflow-x-auto font-mono text-[11.5px] leading-[1.8] text-ink">
-{`Design system audit
-────────────────────────────────────────────────────
-Files scanned        39
-DS component uses    19
-Hand-rolled controls 3
-Adoption rate        86.4%  (floor 80.0%)
-Duplicated UI        13 class strings repeated
-
-Repeated class strings (candidates for a recipe):
-  3x  mt-6 inline-flex items-center gap-1 rounded-full …`}
-            </pre>
-          </Surface>
-          <Text variant="body" class="mt-6 max-w-2xl">
-            The audit found the gaps that built the last two components. Text
-            links were hand-styled in five files, so <code className="font-mono text-product-chip text-ink">Link</code>{' '}
-            exists; the skip-link pairing was copied by hand, so{' '}
-            <code className="font-mono text-product-chip text-ink">SkipLink</code>{' '}
-            does. Adoption went 68% → 86.4% in the same pass.{' '}
-            <code className="font-mono text-product-chip text-ink">--strict</code>{' '}
-            exits non-zero below the floor, so it can gate CI.
-          </Text>
-        </Section>
-
-        {/* ----------------------------------------------------- governance */}
-        <Section
-          id="governance"
-          number="11"
-          title="Governance"
-          lede="Written down in src/ds/README.md, because a convention nobody can cite is a preference."
-        >
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { t: 'Contribution', d: 'Three uses earns a recipe; twice is a coincidence. Recipe before component. Extend an axis before adding one. Adopt it in the same PR.' },
-              { t: 'Versioning', d: 'No package version — it ships inside the app. The snapshot is the contract instead, and every change to it must be explained.' },
-              { t: 'Migrations', d: 'Audit the file, replace the controls, re-run the audit, confirm the snapshot. Adoption is measured, not announced.' },
-            ].map((item) => (
-              <Surface key={item.t} tone="sunken" pad="lg">
-                <Text variant="title">{item.t}</Text>
-                <Text variant="detail" class="mt-2">{item.d}</Text>
-              </Surface>
-            ))}
-          </div>
-          <Text variant="body" class="mt-6 max-w-2xl">
-            The README also carries the known gaps — no Storybook, no pixel
-            regression, no tailwind-merge — each with the reasoning. A system
-            that hides its edges gets discovered the hard way.
-          </Text>
-        </Section>
       </main>
 
       <footer className="border-t border-line px-6 py-10 sm:px-8">
