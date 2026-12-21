@@ -20,7 +20,7 @@ import {
   typingDurationMs,
 } from "../assistant/timing";
 import { AssistantBlocks } from "../assistant/AssistantBlocks";
-import { NAV, DESKTOP_STAGE, MOBILE_STAGE } from "../assistant/chrome";
+import { NAV, STAGE_GRADIENT } from "../assistant/chrome";
 import { EXCHANGES, PERSONAS, userMessageText } from "../assistant/conversations";
 import { ThinkingStatus } from "../assistant/ThinkingStatus";
 import type { ChatMessage } from "../assistant/types";
@@ -233,7 +233,6 @@ export function AssistantUI({ autoplay = true }: { autoplay?: boolean } = {}) {
   const [hovered, setHovered] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [composerText, setComposerText] = useState("");
-  const [narrow, setNarrow] = useState(false);
   const slides = PERSONAS;
   const paused =
     !autoplay || !inView || hovered || reduceMotion || slides.length < 2;
@@ -300,14 +299,6 @@ export function AssistantUI({ autoplay = true }: { autoplay?: boolean } = {}) {
   );
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 720px)");
-    const sync = () => setNarrow(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => setReduceMotion(media.matches);
     syncMotion();
@@ -352,11 +343,9 @@ export function AssistantUI({ autoplay = true }: { autoplay?: boolean } = {}) {
       <div
         className="relative h-[min(520px,70vh)] overflow-hidden rounded-product bg-white bg-cover bg-center inset-shadow-stage max-panel:order-[calc(var(--active)*2+2)] max-panel:my-4 panel:h-150 panel:rounded-xl"
         style={{
-          /* Brand tint sits under the backdrop image, so a
-             bad network degrades to an intentional surface rather than a hole.
-             The demo itself — chrome, icons, conversation — is entirely local. */
-          backgroundColor: "#ebe8f2",
-          backgroundImage: `url("${narrow ? MOBILE_STAGE : DESKTOP_STAGE}")`,
+          /* Drawn in CSS, so it stays sharp at any size and needs no download. */
+          backgroundColor: "#c4d4ff",
+          backgroundImage: STAGE_GRADIENT,
         }}
         role="tabpanel"
         id={panelId(activeIndex)}
