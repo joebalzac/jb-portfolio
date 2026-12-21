@@ -150,7 +150,7 @@ export function Composer({
         </p>
       ) : null}
 
-      <div className="flex w-full items-center gap-2 text-[15px] text-app-muted">
+      <div className="flex w-full items-center gap-2 text-app-body text-app-muted">
         <AttachMenu
           onAdd={(label) =>
             setAttachments((current) =>

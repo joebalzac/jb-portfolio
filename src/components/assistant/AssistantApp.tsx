@@ -292,7 +292,7 @@ export function AssistantApp() {
             <button
               type="button"
               onClick={() => setClosed(false)}
-              className="flex cursor-pointer items-center gap-2 rounded-full bg-app-ink px-4 py-2.5 text-[15px] text-white transition-transform duration-200 ease-product hover:scale-105 focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none motion-reduce:transition-none"
+              className="flex cursor-pointer items-center gap-2 rounded-full bg-app-ink px-4 py-2.5 text-app-body text-white transition-transform duration-200 ease-product hover:scale-105 focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none motion-reduce:transition-none"
             >
               <AssistantMark className="size-4" />
               Open AI interface
@@ -315,7 +315,7 @@ export function AssistantApp() {
                 >
                   <AppIcon name="menu" className="size-[19px]" />
                 </button>
-                <span className="text-[17px] font-semibold tracking-[-0.01em] text-app-ink">
+                <span className="text-app-title font-semibold tracking-app-title text-app-ink">
                   AI Interface
                 </span>
                 <button
@@ -339,7 +339,7 @@ export function AssistantApp() {
                         setNavItem(item.id);
                         if (item.id === 'new') newChat();
                       }}
-                      className={`flex w-full cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-[15px] transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none ${
+                      className={`flex w-full cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-app-body transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none ${
                         active
                           ? 'bg-app-selected font-semibold text-app-ink'
                           : 'text-app-ink hover:bg-app-hover'
@@ -366,7 +366,7 @@ export function AssistantApp() {
               </p>
               <button
                 type="button"
-                className="mx-2.5 flex cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-[15px] text-app-faint transition-colors hover:bg-app-hover hover:text-app-ink focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
+                className="mx-2.5 flex cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-app-body text-app-faint transition-colors hover:bg-app-hover hover:text-app-ink focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
               >
                 <AppIcon name="plus" className="size-[18px]" />
                 New folder
@@ -382,7 +382,7 @@ export function AssistantApp() {
                     <li key={chat}>
                       <button
                         type="button"
-                        className={`flex w-full cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-[15px] transition-colors hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none ${
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-[2px] px-3 py-[7px] text-left text-app-body transition-colors hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none ${
                           active ? 'font-medium text-app-ink' : 'text-app-ink'
                         }`}
                       >
@@ -416,7 +416,7 @@ export function AssistantApp() {
                 <button
                   type="button"
                   onClick={newChat}
-                  className="ml-auto flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-[15px] text-app-ink transition-colors hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
+                  className="ml-auto flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-app-body text-app-ink transition-colors hover:bg-app-hover focus-visible:ring-2 focus-visible:ring-app-purple-5 focus-visible:outline-none"
                 >
                   <AppIcon name="new-chat" className="size-[18px]" />
                   <span className="hidden @min-[560px]/window:inline">New Chat</span>
@@ -457,7 +457,7 @@ export function AssistantApp() {
                         Continue where you left off, or start something new.
                       </p>
 
-                      <h3 className="mt-7 text-[17px] font-semibold tracking-[-0.01em] text-app-ink">
+                      <h3 className="mt-7 text-app-title font-semibold tracking-app-title text-app-ink">
                         Continue
                       </h3>
                       <button
@@ -469,7 +469,7 @@ export function AssistantApp() {
                           <AppIcon name="chat" className="size-[18px]" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-app-ink">
+                          <span className="block truncate text-app-body font-semibold tracking-app-title text-app-ink">
                             Post-tour follow-ups across the portfolio
                           </span>
                           <span className="mt-1 block text-[14px] text-app-muted">
@@ -482,10 +482,10 @@ export function AssistantApp() {
                         />
                       </button>
 
-                      <h3 className="mt-7 text-[17px] font-semibold tracking-[-0.01em] text-app-ink">
+                      <h3 className="mt-7 text-app-title font-semibold tracking-app-title text-app-ink">
                         Things AI can help with
                       </h3>
-                      <p className="mt-1.5 text-[15px] text-app-muted">
+                      <p className="mt-1.5 text-app-body text-app-muted">
                         Start with something AI can help you get done.
                       </p>
                       <div className="mt-4 grid gap-3.5 @min-[720px]:grid-cols-2">
@@ -508,7 +508,7 @@ export function AssistantApp() {
                           key={`u-${index}`}
                           className="flex w-full justify-end motion-safe:animate-message-enter"
                         >
-                          <p className="m-0 max-w-[min(620px,88%)] rounded-xl bg-app-selected px-4 py-3 text-[15px] leading-[1.5] wrap-anywhere whitespace-pre-wrap text-app-ink">
+                          <p className="m-0 max-w-[min(620px,88%)] rounded-xl bg-app-selected px-4 py-3 text-app-body leading-[1.5] wrap-anywhere whitespace-pre-wrap text-app-ink">
                             {userMessageText(message)}
                           </p>
                         </div>
@@ -527,7 +527,7 @@ export function AssistantApp() {
 
                     {phase === 'planning' ? (
                       <p className="m-0 py-1 motion-safe:animate-message-enter">
-                        <span className="bg-planning bg-clip-text text-[15px] text-transparent motion-safe:animate-planning-shimmer motion-reduce:bg-none motion-reduce:text-app-muted">
+                        <span className="bg-planning bg-clip-text text-app-body text-transparent motion-safe:animate-planning-shimmer motion-reduce:bg-none motion-reduce:text-app-muted">
                           Planning next moves
                         </span>
                       </p>

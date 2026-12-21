@@ -115,6 +115,10 @@ const STROKE: Record<string, ReactNode> = {
   ),
 };
 
+/** Every stroke icon in the set, for the design system page. */
+// oxlint-disable-next-line react/only-export-components -- read by the design system page only
+export const APP_ICON_NAMES = Object.keys(STROKE);
+
 export function AppIcon({
   name,
   className = 'size-[18px]',

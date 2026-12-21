@@ -126,7 +126,7 @@ export function AgentMenu({
                       }`}
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] text-app-ink">
+                      <span className="block truncate text-app-body text-app-ink">
                         {option.label}
                       </span>
                       {option.hint ? (

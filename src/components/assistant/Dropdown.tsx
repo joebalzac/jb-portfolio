@@ -176,7 +176,7 @@ export function Dropdown({
                     commit(index);
                   }
                 }}
-                className={`flex cursor-pointer items-start gap-2 rounded-lg px-3 py-2 text-left text-[15px] leading-snug transition-colors duration-100 focus-visible:outline-none ${
+                className={`flex cursor-pointer items-start gap-2 rounded-lg px-3 py-2 text-left text-app-body leading-snug transition-colors duration-100 focus-visible:outline-none ${
                   index === activeIndex
                     ? 'bg-app-selected text-app-ink'
                     : 'text-app-ink hover:bg-app-hover'

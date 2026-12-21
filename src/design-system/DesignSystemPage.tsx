@@ -12,55 +12,12 @@ import {
 } from '../ds';
 import { CodeExcerpt } from '../ds/CodeExcerpt';
 import { isPlainClick } from '../lib/useRoute';
+import { AiColors, AiComponents, AiIcons, AiPrimitives } from './AiSystem';
+import { Section, Spec } from './layout';
 import { COLOR_TOKENS, TYPE_TOKENS } from './tokens';
 
 const TONES: ButtonTone[] = ['ghost', 'solid', 'product', 'active', 'quiet'];
 const SIZES: ButtonSize[] = ['sm', 'md', 'lg'];
-
-function Section({
-  id,
-  number,
-  title,
-  lede,
-  children,
-}: {
-  id: string;
-  number: string;
-  title: string;
-  lede?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="scroll-mt-20 px-6 py-group sm:px-8 sm:py-section">
-      <div className="shell">
-        <div className="mb-10 flex items-baseline gap-4 border-t border-line pt-5">
-          <span className="font-mono text-xs text-faint tabular-nums">{number}</span>
-          <h2 className="font-mono text-xs tracking-wide text-muted">
-            {title.toLowerCase()}
-          </h2>
-        </div>
-        {lede ? (
-          <Text variant="lede" class="mb-10 max-w-2xl">
-            {lede}
-          </Text>
-        ) : null}
-        {children}
-      </div>
-    </section>
-  );
-}
-
-/** A labelled specimen row, so every example reads the same way. */
-function Spec({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-3 border-t border-line py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-      <Text variant="mono" class="pt-1">
-        {label}
-      </Text>
-      <div className="flex flex-wrap items-center gap-2">{children}</div>
-    </div>
-  );
-}
 
 export function DesignSystemPage({
   onNavigate,
@@ -105,10 +62,14 @@ export function DesignSystemPage({
               This library came out of a real problem in this repository: the
               same ghost button existed in eight places with four different
               padding values. Nobody decided that — it drifted. The fix is three
-              layers, each with one job.
+              layers, each with one job. It covers the portfolio and the AI
+              interface: every colour, type size, primitive, icon and component.
             </Text>
             <div className="mt-8 flex flex-wrap gap-2">
-              <ButtonLink href="#components" tone="solid" size="lg">
+              <ButtonLink href="#ai-colors" tone="solid" size="lg">
+                AI interface
+              </ButtonLink>
+              <ButtonLink href="#components" size="lg">
                 Components
               </ButtonLink>
               <ButtonLink href="#theming" size="lg">
@@ -122,8 +83,8 @@ export function DesignSystemPage({
         <Section
           id="foundations"
           number="01"
-          title="Foundations"
-          lede="Seven colours, six type roles. A scale small enough to hold in your head is a scale people actually use."
+          title="Portfolio · foundations"
+          lede="The portfolio itself: seven colours, six type roles. A scale small enough to hold in your head is a scale people actually use."
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <Surface tone="sunken" pad="lg">
@@ -169,10 +130,15 @@ export function DesignSystemPage({
           </div>
         </Section>
 
+        <AiColors />
+        <AiPrimitives />
+        <AiIcons />
+        <AiComponents />
+
         {/* --------------------------------------------------------- recipes */}
         <Section
           id="recipes"
-          number="02"
+          number="06"
           title="The variant engine"
           lede="Thirty lines instead of a dependency. Every component is a recipe: a base, named axes, and defaults."
         >
@@ -204,7 +170,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
         {/* ------------------------------------------------------ components */}
         <Section
           id="components"
-          number="03"
+          number="07"
           title="Components"
           lede="One API shape across the set: tone for intent, size for scale, class for layout only."
         >
@@ -308,7 +274,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
         {/* --------------------------------------------------------- theming */}
         <Section
           id="theming"
-          number="04"
+          number="08"
           title="Theming"
           lede="The components never name a colour. They name a token, and a wrapper decides what that token means."
         >
@@ -365,7 +331,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
         {/* --------------------------------------------------------- quality */}
         <Section
           id="quality"
-          number="05"
+          number="09"
           title="Quality"
           lede="Contract tests for the promises components make, and a snapshot that fails the build when styling moves without anyone deciding it should."
         >
@@ -424,7 +390,7 @@ chip({ tone: 'accent' })   // types are inferred from the recipe`}
         {/* ----------------------------------------------------- measurement */}
         <Section
           id="measurement"
-          number="06"
+          number="10"
           title="Measurement"
           lede="A system you cannot measure is a folder. npm run ds:audit reports adoption and duplication over the source — no browser, no dependencies."
         >
@@ -456,7 +422,7 @@ Repeated class strings (candidates for a recipe):
         {/* ----------------------------------------------------- governance */}
         <Section
           id="governance"
-          number="07"
+          number="11"
           title="Governance"
           lede="Written down in src/ds/README.md, because a convention nobody can cite is a preference."
         >

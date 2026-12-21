@@ -33,7 +33,7 @@ export function SuggestionCard({
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] wrap-anywhere text-app-ink">
+          <span className="line-clamp-2 text-app-body leading-snug font-semibold tracking-app-title wrap-anywhere text-app-ink">
             {title}
           </span>
           <span className="mt-1.5 line-clamp-3 text-[14px] leading-[1.45] wrap-anywhere text-app-muted">
